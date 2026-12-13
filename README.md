@@ -39,35 +39,7 @@ and coloured border appear when an event is detected. All 10 full demo videos, t
 
 ## 🧠 Architecture
 
-```mermaid
-flowchart LR
-    V([🎥 Broadcast video]) --> S{{Camera-cut detector}}
-    V --> P1
-
-    subgraph P1 [Pass 1 · What happened?]
-        direction TB
-        F[24 sampled frames] --> D1[DINOv2 scene embedding]
-        F --> PO[YOLO11-pose umpire signal, 10-d]
-        F --> DET1[Our detector finds umpire + striker]
-        DET1 --> CR[Full-res close-ups → DINOv2]
-        CR --> G[🔀 Learned per-frame gate]
-        D1 --> T[Conv1D ×2 → BiGRU → attention pooling]
-        PO --> T
-        G --> T
-        T --> O[Outcome + key moment]
-    end
-
-    subgraph P2 [Pass 2 · Who is who?]
-        direction TB
-        Y[YOLO11m · 5 classes] --> BT[ByteTrack, reset at cuts]
-        BT --> R[🧭 One role per player per shot<br/>vote + field constraints + pitch geometry]
-    end
-
-    S --> P2
-    O --> REN[🎨 Overlay renderer]
-    R --> REN
-    REN --> OUT([MP4 · CSV · JSON])
-```
+![Architecture: pass 1 combines scene features, the umpire pose signal and gated umpire/striker close-ups to predict the outcome; pass 2 detects and tracks players and gives each one role per shot; both feed the overlay renderer, which writes MP4, CSV and JSON](docs/assets/architecture.png)
 
 ### What we built (beyond off-the-shelf models)
 
@@ -128,7 +100,7 @@ On the four requested classes alone (wide, leg bye, four, six), the model gets *
 - Roles outside the delivery shot (replays, close-ups, crowd) are often wrong.
 - Demo videos: **7 of 10** correct.
 
-Full analysis, ablations, seed studies and failure cases: **[REPORT.md](REPORT.md)** · **[📄 PDF version](docs/Cricket_Activity_Tagger_Report.pdf)**.
+Full analysis, ablations, seed studies and failure cases: **[REPORT.md](REPORT.md)** · **[📄 PDF version](report.pdf)**.
 
 ---
 
