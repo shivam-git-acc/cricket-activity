@@ -1,11 +1,14 @@
 # Technical Report: Cricket Activity Tagger
 
+**Shivam Patel** · Roll number 2025202030
+
 ## 1. Problem
 Given broadcast cricket footage, the system must:
 1. classify the outcome of a delivery (**wide, leg bye, boundary four/six**, plus a
    **normal** class for every other delivery),
 2. detect every person on the field, assign a role (**striker, non-striker, bowler,
-   umpire, wicketkeeper, other**), keep identities consistent across frames, and report confidences,
+   umpire, wicketkeeper, other**), keep identities consistent across frames, and report confidences.
+   The bowler is an extra role we added. In the assignment's list of roles it belongs to "Other Person".
 3. render the result as overlaid MP4 video plus per-frame CSV/JSON.
 
 ## 2. System overview
