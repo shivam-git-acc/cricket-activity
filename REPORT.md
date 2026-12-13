@@ -12,7 +12,7 @@ Given broadcast cricket footage, the system must:
 ```
 video ─┬─► [pass 1] frame sampler ─► DINOv2 scene embedding + pose signal ──────────┐
        │              └► our detector ─► umpire & striker close-ups ─► DINOv2 ─► gate ┴► temporal classifier ─► outcome + event
-       └─► [pass 2] YOLO11 (4 classes) ─► ByteTrack (reset at cuts) ─► RoleAssigner ─► roles + IDs + conf
+       └─► [pass 2] YOLO11 (4 classes) ─► ByteTrack (reset at cuts) ─► one role per shot ─► roles + IDs + conf
                                                                               └──────► overlay renderer ─► MP4 / CSV / JSON
 ```
 
@@ -22,7 +22,7 @@ video ─┬─► [pass 1] frame sampler ─► DINOv2 scene embedding + pose s
 separate detector classes on purpose. A batter looks the same whichever end they are
 at. The difference is *where* they stand, which is a geometric fact and not an
 appearance one. Two of the public datasets do label the two batters separately, but we merged
-both labels into `batter`. We have not measured the accuracy of the striker rule on its own, only checked it by eye.
+both labels into `batter`. The striker rule is checked by eye on our own clips (see the role assignment below).
 
 **Tracking.** ByteTrack (`configs/bytetrack_cricket.yaml`) with a 60-frame track buffer.
 Fielders stand still for long periods and get briefly hidden behind each other, so
@@ -33,19 +33,31 @@ hue-saturation histogram) and the pixels both change sharply. Tracks and roles a
 so an ID can't carry over to a different person in the next shot. Track IDs are never reused
 within a video.
 
-**Role assignment (`src/detect/roles.py`).**
-1. *Temporal voting*: each track keeps an exponentially decayed, confidence-weighted
-   histogram of detector classes. Its class is the argmax, so a single misdetection
-   can't flip it.
-2. *Field constraints*: at most 2 batters, 1 wicketkeeper and 2 umpires per frame.
-   Extra tracks go to `other`, and the highest-confidence tracks win.
-3. *Striker / non-striker split*: in the usual end-on view (camera behind the bowler) the striker
-   is at the far end, so the batter whose feet are higher in the image is the striker, and being
-   close to the wicketkeeper adds evidence. Some broadcasts film from behind the striker instead.
-   The main umpire always stands at the bowler's end, so when the umpire is beyond both batters
-   the rule is reversed. The view is remembered for the whole shot, and the evidence is
-   accumulated per track with decay, so the labels stay stable.
+**Role assignment (`src/detect/shot_roles.py`).** The video is read completely before it is drawn, so each
+player's role is decided **once per camera shot**, from all the frames in that shot:
+1. *Class*: each track gets the detector class with the most confidence-weighted votes in the shot. A track is
+   split only if its box jumps and its class changes too, because then it has moved to another player.
+2. *Field constraints*: at most 2 batters, 1 wicketkeeper and 2 umpires on screen together. If three players
+   look like batters, the most keeper-like one is the keeper. If a wide view shows only one batter, the next
+   most batter-like player, preferably at the opposite end, is the second one.
+3. *Striker / non-striker split*: in the usual end-on view (camera behind the bowler) the striker is at the far
+   end, and being close to the wicketkeeper adds evidence. The main umpire always stands at the bowler's end, so
+   when the umpire is beyond both batters, the camera is behind the striker and the rule is reversed. Early
+   frames count more, because the batters may run and cross after the ball is hit.
 4. *Role confidence* = detector confidence × √(class-vote share) × end-assignment certainty.
+
+The first version decided frame by frame (`src/detect/roles.py`, still used as a first guess for live use), and its
+labels flickered. In the delivery shots of the 10 demo clips, we marked by eye which track is which batter:
+
+| | frame by frame | per shot |
+|---|---|---|
+| batter boxes with the right striker / non-striker label (1,621 boxes) | 78% | 100% |
+| striker / non-striker label changes, whole clips | 108 | 0 |
+
+These clips were also used to develop the rules, so 100% is optimistic. On 24 other clips, from 24 different matches,
+we checked one delivery frame each: both batters were right in 23. The one mistake led to a last small change, after
+which it was right too. Zero label changes follows largely from the design. Replays, side-on views and close-ups still
+get wrong roles, for example a fielder labelled as a batter.
 
 ## 4. Delivery outcome classification
 **Classes**: normal, wide, legbye, four, six. A *normal* class is essential: without
@@ -238,8 +250,8 @@ whose folds include the test clips, so these numbers may be slightly optimistic.
 In m0037 the umpire clearly signals wide and the close-up shows it, but the model still says leg bye. A likely
 reason is that this match, filmed from behind the striker, looks like other leg-bye clips in the data.
 
-What still goes wrong in them: a bowler is briefly labelled as umpire, the umpire is often lost while
-signalling, distant fielders and big close-ups often get no box, and at least one camera cut is missed.
+What still goes wrong in them: an umpire is labelled "other" for part of m0024, fielders are sometimes labelled as
+batter or keeper after the ball is played, the umpire is often lost while signalling, distant fielders and big close-ups often get no box, and at least one camera cut is missed.
 
 ## 7. Assumptions
 - The footage is standard broadcast coverage, with the main delivery shot filmed end-on. Side-on views are not handled.
@@ -283,3 +295,7 @@ signalling, distant fielders and big close-ups often get no box, and at least on
    This led to the umpire and striker close-ups.
 6. **Close-ups**: simply concatenating them gave no clear gain (too many inputs for about 200 training clips). Gated
    fusion did, and it became the final model.
+7. **Roles per shot**: striker and non-striker labels still flickered in the demo videos, so roles are now decided once
+   per camera shot.
+8. **Class-score adjustment** (a bias per class, fitted with nested cross-validation) gave no gain: macro-F1 0.746
+   against 0.748 without it. Not used.

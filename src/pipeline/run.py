@@ -24,6 +24,7 @@ import numpy as np
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from src.detect.shot_roles import assign_shot_roles  # noqa: E402
 from src.detect.shots import CutDetector  # noqa: E402
 from src.detect.tracker import PlayerTracker  # noqa: E402
 from src.pipeline.activity_infer import ActivityPredictor, anchor_events, events_from_probs  # noqa: E402
@@ -31,7 +32,7 @@ from src.pipeline.activity_infer import ActivityPredictor, anchor_events, events
 CFG = yaml.safe_load(open(Path(__file__).resolve().parents[2] / "configs" / "classes.yaml"))
 ROLE_COLORS = {k: tuple(v) for k, v in CFG["role_colors"].items()}
 ACT_COLORS = {k: tuple(v) for k, v in CFG["activity_colors"].items()}
-ROLE_TEXT = {"striker": "Striker", "non_striker": "Non-Striker", "umpire": "Umpire",
+ROLE_TEXT = {"striker": "Striker", "non_striker": "Non-Striker", "bowler": "Bowler", "umpire": "Umpire",
              "wicketkeeper": "Keeper", "other": "Other"}
 
 
@@ -122,9 +123,22 @@ def run(video: str, detector: str, activity: str | None, out_dir: Path, event_co
         for f in range(e["start_frame"], e["end_frame"] + 1):
             event_at[f] = e["label"]
 
-    # pass 2: detection + tracking + roles + render
+    # pass 2: detection + tracking, then one role per player per camera shot
     tracker = PlayerTracker(detector, imgsz=imgsz)
-    is_cut, n_cuts = CutDetector(), 0
+    is_cut, cuts, all_dets = CutDetector(), [], []
+    while True:
+        ok, frame = cap.read()
+        if not ok:
+            break
+        if is_cut(frame):       # new camera shot: old tracks and roles no longer apply
+            tracker.reset()
+            cuts.append(len(all_dets))
+        all_dets.append(tracker(frame))
+    cap.release()
+    assign_shot_roles(all_dets, cuts, fps)
+
+    # pass 3: render and write the tables
+    cap = cv2.VideoCapture(video)
     tmp = out_dir / f"{name}_tmp.mp4"
     writer = cv2.VideoWriter(str(tmp), cv2.VideoWriter_fourcc(*"mp4v"), fps, (W, H))
     csv_f = open(out_dir / f"{name}_frames.csv", "w", newline="")
@@ -132,17 +146,12 @@ def run(video: str, detector: str, activity: str | None, out_dir: Path, event_co
     cw.writerow(["frame", "time_s", "track_id", "role", "role_conf", "det_class", "det_conf",
                  "x1", "y1", "x2", "y2", "activity", "activity_conf", "event"])
     frames_json = []
-    i = 0
-    while True:
+    for i, dets in enumerate(all_dets):
         ok, frame = cap.read()
         if not ok:
             break
         probs = per_frame[min(i, len(per_frame) - 1)] if len(per_frame) else np.eye(len(classes))[0]
         act, act_conf = classes[int(probs.argmax())], float(probs.max())
-        if is_cut(frame):       # new camera shot: old tracks and roles no longer apply
-            tracker.reset()
-            n_cuts += 1
-        dets = tracker(frame)
         ev = event_at.get(i)
         for d in dets:
             cw.writerow([i, round(i / fps, 3), d.track_id, d.role, d.role_conf, d.det_class, round(d.conf, 3),
@@ -157,7 +166,6 @@ def run(video: str, detector: str, activity: str | None, out_dir: Path, event_co
                             "bbox_xyxy": [round(v, 1) for v in d.box]} for d in dets],
         })
         writer.write(draw_frame(frame, dets, probs, classes, ev))
-        i += 1
     cap.release()
     writer.release()
     csv_f.close()
@@ -165,7 +173,7 @@ def run(video: str, detector: str, activity: str | None, out_dir: Path, event_co
 
     video_probs = per_frame.mean(0) if len(per_frame) else None
     summary = {
-        "video": str(video), "fps": fps, "width": W, "height": H, "n_frames": i, "camera_cuts": n_cuts,
+        "video": str(video), "fps": fps, "width": W, "height": H, "n_frames": len(frames_json), "camera_cuts": len(cuts),
         "classes": classes,
         "video_level_outcome": None if video_probs is None else {
             "label": classes[int(video_probs.argmax())], "confidence": round(float(video_probs.max()), 4),
@@ -173,7 +181,7 @@ def run(video: str, detector: str, activity: str | None, out_dir: Path, event_co
         "events": events, "windows": windows, "frames": frames_json,
     }
     json.dump(summary, open(out_dir / f"{name}.json", "w"))
-    print(f"{name}: {i} frames, events={[(e['label'], e['start_s'], e['end_s']) for e in events]}")
+    print(f"{name}: {len(frames_json)} frames, events={[(e['label'], e['start_s'], e['end_s']) for e in events]}")
     return summary
 
 

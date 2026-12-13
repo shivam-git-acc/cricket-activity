@@ -59,10 +59,10 @@ Downloads public Roboflow Universe cricket datasets, remaps their classes to
 Optional second round: pre-label frames from our own clips
 (`scripts/prelabel_frames.py`), correct them in Roboflow/CVAT, and retrain.
 
-Roles are produced by `src/detect/roles.py` on top of ByteTrack tracks.
-It smooths each track's class over time, caps each frame at 2 batters,
-1 keeper and 2 umpires, and splits the batters into striker and
-non-striker using pitch geometry (far end and next to the keeper = striker).
+Roles are produced by `src/detect/shot_roles.py` on top of ByteTrack tracks.
+Each player gets one role per camera shot, from all the frames in that shot, with
+at most 2 batters, 1 keeper and 2 umpires on screen together. The batters are split into
+striker and non-striker using pitch geometry (far end and next to the keeper = striker).
 If the umpire stands beyond both batters, the camera is behind the striker and the
 rule is reversed. Tracks and roles reset at camera cuts (`src/detect/shots.py`).
 

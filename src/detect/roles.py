@@ -1,11 +1,11 @@
 """Turn per-frame tracked detections into stable cricket roles.
 
-The detector predicts 4 classes: batter, wicketkeeper, umpire, other.
+The detector predicts 5 classes: batter, wicketkeeper, umpire, other, bowler.
 This module:
   1. Smooths each track's class over time (exponential vote, weighted by confidence),
      so one bad frame doesn't flip a label.
   2. Applies field constraints per frame: at most 2 batters, at most 1 keeper,
-     at most 2 umpires. Extra tracks fall back to their next best class or "other".
+     at most 1 bowler, at most 2 umpires. Extra tracks fall back to their next best class or "other".
   3. Splits the two batters into striker / non-striker using pitch geometry.
      In the standard end-on broadcast view (camera behind the bowler), the striker is
      at the far end, so higher up in the image (smaller box bottom y) and close
@@ -15,7 +15,7 @@ This module:
      reversed and the far batter is the non-striker. The view is remembered for the whole shot.
      The split is also smoothed per track.
 
-Output roles: striker, non_striker, umpire, wicketkeeper, other.
+Output roles: striker, non_striker, bowler, umpire, wicketkeeper, other.
 """
 from __future__ import annotations
 
@@ -23,9 +23,9 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-DET_CLASSES = ["batter", "wicketkeeper", "umpire", "other"]
-ROLES = ["striker", "non_striker", "umpire", "wicketkeeper", "other"]
-MAX_PER_CLASS = {"batter": 2, "wicketkeeper": 1, "umpire": 2}
+DET_CLASSES = ["batter", "wicketkeeper", "umpire", "other", "bowler"]
+ROLES = ["striker", "non_striker", "bowler", "umpire", "wicketkeeper", "other"]
+MAX_PER_CLASS = {"batter": 2, "wicketkeeper": 1, "umpire": 2, "bowler": 1}
 
 
 @dataclass

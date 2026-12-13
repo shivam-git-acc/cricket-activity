@@ -2,7 +2,7 @@
 # detector classes. Any name not listed here is DROPPED (e.g. ball, bat, stumps).
 # Striker vs non-striker is NOT a detector class: both are "batter", and the
 # role logic (src/detect/roles.py) splits them using pitch geometry and tracking.
-detector_classes: [batter, wicketkeeper, umpire, other]
+detector_classes: [batter, wicketkeeper, umpire, other, bowler]
 
 map:
   batsman: batter
@@ -21,9 +21,9 @@ map:
   keeper: wicketkeeper
   umpire: umpire
   umpires: umpire
-  bowler: other
-  fast_bowler: other
-  spin_bowler: other
+  bowler: bowler
+  fast_bowler: bowler
+  spin_bowler: bowler
   fielder: other
   fielders: other
   players: other
