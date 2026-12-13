@@ -1,0 +1,26 @@
+{
+  "train": {
+    "_images": 6987,
+    "batter": 7969,
+    "bowler": 3348,
+    "wicketkeeper": 2592,
+    "umpire": 3817,
+    "other": 1735
+  },
+  "val": {
+    "_images": 627,
+    "bowler": 440,
+    "batter": 991,
+    "wicketkeeper": 346,
+    "umpire": 344,
+    "other": 386
+  },
+  "test": {
+    "_images": 424,
+    "batter": 642,
+    "wicketkeeper": 226,
+    "umpire": 235,
+    "bowler": 296,
+    "other": 203
+  }
+}

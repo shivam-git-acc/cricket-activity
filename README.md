@@ -1,7 +1,7 @@
 # Cricket Activity Tagger
 
 Detects and tracks people in cricket broadcast footage, assigns roles
-(striker, non-striker, umpire, wicketkeeper, other), and classifies the
+(striker, non-striker, bowler, umpire, wicketkeeper, other), and classifies the
 delivery outcome (normal, wide, leg bye, four, six). The output is an
 MP4 with overlays plus per-frame CSV/JSON annotations.
 
@@ -10,7 +10,7 @@ Full write-up: [REPORT.md](REPORT.md). Demo videos with their CSV and JSON files
 ## Results
 | model | result |
 |---|---|
-| Player detector (YOLO11m, 4 classes) | mAP50 97.6%, mAP50-95 83.2% on 424 test images |
+| Player detector (YOLO11m, 5 classes) | mAP50 96.6%, mAP50-95 82.6% on 424 test images |
 | Delivery outcome (5 classes) | 80.5% on 87 test clips, 76.6% in 5-fold cross-validation by match |
 | Delivery outcome, requested classes only | 73.7% on 57 test clips |
 
@@ -52,23 +52,25 @@ writes `data/manifest.csv` and builds match-level folds in `data/splits.csv`.
 The raw footage is not redistributed (see `.gitignore`). Only the clip
 list with source URLs and timestamps is committed.
 
-## 2. Train the player detector (Kaggle: `notebooks/01_train_detector.ipynb`)
+## 2. Train the player detector (Kaggle: notebooks `01` and `04`)
 Downloads public Roboflow Universe cricket datasets, remaps their classes to
-`batter / wicketkeeper / umpire / other` (`configs/label_map.yaml`), merges them
+`batter / wicketkeeper / umpire / other / bowler` (`configs/label_map.yaml`), merges them
 (`scripts/merge_yolo_datasets.py`) and fine-tunes YOLO11m from COCO weights.
-Optional second round: pre-label frames from our own clips
+Round 1 (`01_train_detector.ipynb`) had the bowler inside `other`. Round 2 (`04_train_detector_bowler.ipynb`) starts
+from the round 1 weights, makes the bowler its own class and adds images of signalling umpires.
+Optional next round: pre-label frames from our own clips
 (`scripts/prelabel_frames.py`), correct them in Roboflow/CVAT, and retrain.
 
 Roles are produced by `src/detect/shot_roles.py` on top of ByteTrack tracks.
 Each player gets one role per camera shot, from all the frames in that shot, with
-at most 2 batters, 1 keeper and 2 umpires on screen together. The batters are split into
+at most 2 batters, 1 keeper, 1 bowler and 2 umpires on screen together. The batters are split into
 striker and non-striker using pitch geometry (far end and next to the keeper = striker).
 If the umpire stands beyond both batters, the camera is behind the striker and the
 rule is reversed. Tracks and roles reset at camera cuts (`src/detect/shots.py`).
 
 ## 3. Train the outcome classifier (Kaggle: `notebooks/02_train_activity.ipynb`)
 ```bash
-python scripts/extract_activity_features.py --data data --crop-detector weights/detector.pt --features-dir features_crops --t 24 --views 6
+python scripts/extract_activity_features.py --data data --crop-detector weights/detector_round1.pt --features-dir features_crops --t 24 --views 6
 python scripts/train_activity.py --data data --features-dir features_crops --model gated --ensemble 3 --out outputs
 ```
 Each clip is sampled to 24 frames. Every frame gets a frozen DINOv2-small embedding, 10 umpire-signal
@@ -82,6 +84,9 @@ a final held-out test fold. The notebook trains the first version and its ablati
 python -m src.pipeline.run --video path/to/clip.mp4 \
   --detector weights/detector.pt --activity weights/activity_classifier.pt --out outputs/demo
 ```
+`detector.pt` (round 2) draws the boxes and roles. The outcome model uses close-ups from `weights/detector_round1.pt`,
+the detector it was trained with (`--crop-detector`, set by default).
+
 This writes `<name>_annotated.mp4`, `<name>_frames.csv` (one row per
 detection per frame) and `<name>.json` (per-frame detections and outcome
 probabilities, window predictions and detected events). Videos up to 12 s

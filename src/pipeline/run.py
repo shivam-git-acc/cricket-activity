@@ -99,7 +99,7 @@ def to_h264(src: Path, dst: Path):
 
 
 def run(video: str, detector: str, activity: str | None, out_dir: Path, event_conf: float = 0.5,
-        imgsz: int = 960, window_s: float = 6.0):
+        imgsz: int = 960, window_s: float = 6.0, crop_detector: str | None = None):
     out_dir.mkdir(parents=True, exist_ok=True)
     name = Path(video).stem
     cap = cv2.VideoCapture(video)
@@ -109,7 +109,7 @@ def run(video: str, detector: str, activity: str | None, out_dir: Path, event_co
 
     # pass 1: outcome probabilities
     if activity:
-        ap = ActivityPredictor(activity, detector=detector)
+        ap = ActivityPredictor(activity, detector=crop_detector or detector)
         classes = ap.classes
         per_frame, windows = ap.predict_video(video, window_s=window_s)
     else:
@@ -190,13 +190,15 @@ def main():
     ap.add_argument("--video", required=True, nargs="+")
     ap.add_argument("--detector", required=True)
     ap.add_argument("--activity", default=None)
+    ap.add_argument("--crop-detector", default=str(Path(__file__).resolve().parents[2] / "weights/detector_round1.pt"),
+                    help="detector for the outcome model's close-ups; must be the one it was trained with")
     ap.add_argument("--out", type=Path, default=Path("outputs/demo"))
     ap.add_argument("--event-conf", type=float, default=0.5)
     ap.add_argument("--imgsz", type=int, default=960)
     ap.add_argument("--window", type=float, default=6.0)
     args = ap.parse_args()
     for v in args.video:
-        run(v, args.detector, args.activity, args.out, args.event_conf, args.imgsz, args.window)
+        run(v, args.detector, args.activity, args.out, args.event_conf, args.imgsz, args.window, args.crop_detector)
 
 
 if __name__ == "__main__":

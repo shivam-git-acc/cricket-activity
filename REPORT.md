@@ -4,21 +4,23 @@
 Given broadcast cricket footage, the system must:
 1. classify the outcome of a delivery (**wide, leg bye, boundary four/six**, plus a
    **normal** class for every other delivery),
-2. detect every person on the field, assign a role (**striker, non-striker, umpire,
-   wicketkeeper, other**), keep identities consistent across frames, and report confidences,
+2. detect every person on the field, assign a role (**striker, non-striker, bowler,
+   umpire, wicketkeeper, other**), keep identities consistent across frames, and report confidences,
 3. render the result as overlaid MP4 video plus per-frame CSV/JSON.
 
 ## 2. System overview
 ```
 video ─┬─► [pass 1] frame sampler ─► DINOv2 scene embedding + pose signal ──────────┐
        │              └► our detector ─► umpire & striker close-ups ─► DINOv2 ─► gate ┴► temporal classifier ─► outcome + event
-       └─► [pass 2] YOLO11 (4 classes) ─► ByteTrack (reset at cuts) ─► one role per shot ─► roles + IDs + conf
+       └─► [pass 2] YOLO11 (5 classes) ─► ByteTrack (reset at cuts) ─► one role per shot ─► roles + IDs + conf
                                                                               └──────► overlay renderer ─► MP4 / CSV / JSON
 ```
 
 ## 3. Player detection, tracking and roles
-**Detector.** YOLO11m, initialised from COCO and fine-tuned on four classes:
-`batter, wicketkeeper, umpire, other`. We did not train striker and non-striker as
+**Detector.** YOLO11m, initialised from COCO and fine-tuned on five classes:
+`batter, wicketkeeper, umpire, bowler, other`. It was trained in two rounds. Round 1 had four classes, with the bowler
+counted as `other`, and it often lost the umpire during a signal. Round 2 continued from round 1, with the bowler as its
+own class and extra images of signalling umpires. We did not train striker and non-striker as
 separate detector classes on purpose. A batter looks the same whichever end they are
 at. The difference is *where* they stand, which is a geometric fact and not an
 appearance one. Two of the public datasets do label the two batters separately, but we merged
@@ -37,27 +39,32 @@ within a video.
 player's role is decided **once per camera shot**, from all the frames in that shot:
 1. *Class*: each track gets the detector class with the most confidence-weighted votes in the shot. A track is
    split only if its box jumps and its class changes too, because then it has moved to another player.
-2. *Field constraints*: at most 2 batters, 1 wicketkeeper and 2 umpires on screen together. If three players
-   look like batters, the most keeper-like one is the keeper. If a wide view shows only one batter, the next
+2. *Field constraints*: at most 2 batters, 1 wicketkeeper, 1 bowler and 2 umpires on screen together. If too many
+   players want the same class, we pick the combination that keeps the most votes. If a wide view shows only one batter, the next
    most batter-like player, preferably at the opposite end, is the second one.
 3. *Striker / non-striker split*: in the usual end-on view (camera behind the bowler) the striker is at the far
    end, and being close to the wicketkeeper adds evidence. The main umpire always stands at the bowler's end, so
-   when the umpire is beyond both batters, the camera is behind the striker and the rule is reversed. Early
-   frames count more, because the batters may run and cross after the ball is hit.
+   when the umpire is beyond both batters, the camera is behind the striker and the rule is reversed. If no
+   umpire is visible, the bowler is used the same way. Early frames count more, because the batters may run and cross
+   after the ball is hit. A "keeper" at the non-striker's end is relabelled as the umpire, since the keeper stands
+   behind the striker.
 4. *Role confidence* = detector confidence × √(class-vote share) × end-assignment certainty.
 
 The first version decided frame by frame (`src/detect/roles.py`, still used as a first guess for live use), and its
-labels flickered. In the delivery shots of the 10 demo clips, we marked by eye which track is which batter:
+labels flickered. In the delivery shots of the 10 demo clips, we marked by eye which track is which player:
 
-| | frame by frame | per shot |
-|---|---|---|
-| batter boxes with the right striker / non-striker label (1,621 boxes) | 78% | 100% |
-| striker / non-striker label changes, whole clips | 108 | 0 |
+| | round 1 detector, frame by frame | round 1, per shot | round 2, per shot |
+|---|---|---|---|
+| batter boxes with the right striker / non-striker label | 78% | 100% | 100% |
+| umpire and bowler boxes with the right label | not measured | not measured | 100% |
+| frames where an umpire is labelled (867 frames) | not measured | 72% | 80% |
+| striker / non-striker label changes, whole clips | 108 | 0 | 0 |
 
-These clips were also used to develop the rules, so 100% is optimistic. On 24 other clips, from 24 different matches,
-we checked one delivery frame each: both batters were right in 23. The one mistake led to a last small change, after
-which it was right too. Zero label changes follows largely from the design. Replays, side-on views and close-ups still
-get wrong roles, for example a fielder labelled as a batter.
+These clips were also used to develop the rules, so 100% is optimistic. It covers the players that were detected, not
+the ones that were missed. On 24 other clips, from 24 different matches, we checked one delivery frame each: striker,
+non-striker, umpire and bowler were right in all 24. An earlier version of the rules had been corrected on one of
+these clips. Zero label changes follows largely from the design. Replays, side-on views and close-ups still get wrong
+roles, for example a fielder labelled as a batter.
 
 ## 4. Delivery outcome classification
 **Classes**: normal, wide, legbye, four, six. A *normal* class is essential: without
@@ -78,7 +85,8 @@ it, every delivery would be forced into one of the three target outcomes.
   embed a full-resolution crop of each with DINOv2. In a wide shot both are a few dozen pixels tall, so the
   whole-frame embedding can't show a hand signal. No pose rules are used: the model learns from pixels.
   If the umpire is lost for a few frames, which often happens while they signal, the box is borrowed
-  from a nearby frame of the same shot.
+  from a nearby frame of the same shot. The close-ups come from the round 1 detector, because the model was trained
+  with it. Using round 2 for them made no difference (see 6.3).
 
 **Gated fusion (our design, `GatedCloseupClassifier`)**: each close-up is squeezed to 48 dims, and a
 learned gate decides per frame how much of it to add to the scene features. During training a close-up is
@@ -107,6 +115,7 @@ moment, because the model was never trained on event times. Clips of 12 s or les
 | Data | Used for | Source | Licence |
 |---|---|---|---|
 | Cricket player detection sets | detector | Roboflow Universe: `cricket-jjknd/cricket-oftm6` (2297 imgs), `adrian-charan/cricket-player-detection-vpvg4` (947), `university-vzscu/bowling-speed-r3pce` (574), `richa/cricket_player_detection-uvr6z` (279), `admin-xy1st/cricket_players_detection` (199) | CC BY 4.0 (all five) |
+| Extra detector images (round 2, training only) | detector | Roboflow Universe: `neel-ckwq4/cricket-players-mugu4` (2604 imgs), `dil-project/umpire-wide` (2497); part of each was used | CC BY 4.0 (both) |
 | Wide / legal-ball clips | outcome classifier | Kaggle: `shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls` (wide, legal→normal; LBW and no-ball dropped; mirrored duplicates removed) | CC0: Public Domain |
 | Delivery clips | outcome classifier | publicly available broadcast highlights on YouTube; URLs and timestamps in `data/clips_auto.csv` | used for non-commercial evaluation only. Raw video is not redistributed |
 | Pretrained weights | backbone | COCO YOLO11m / YOLO11s-pose (Ultralytics, AGPL-3.0), DINOv2-small (Meta, Apache-2.0) | as stated |
@@ -117,9 +126,12 @@ moment, because the model was never trained on event times. Clips of 12 s or les
   checked against contact sheets and the change in the on-screen score, and wrong or unclear
   clips were corrected or dropped. A few leg byes are confirmed by commentary only. The Kaggle
   clips keep their original folder labels and were not re-checked.
-- **Detector labels**: public datasets were remapped to our 4 classes
+- **Detector labels**: public datasets were remapped to our 5 classes
   (`configs/label_map.yaml`). Ball, bat and stumps classes were dropped, and polygons
-  were converted to boxes. No frames from our own clips were added to the detector training set.
+  were converted to boxes. The two extra sets leave some visible people unlabelled. The round 1 detector was used to
+  label the clear batters, keepers and umpires among them, and any other person it found was painted grey
+  (examples: `outputs/detector_training_v2/added_images.jpg`). Images that look the same as a validation or test image
+  were left out. No frames from our own clips were added to the detector training set.
 
 ### 5.3 Splits
 Clips are assigned to 5 folds **by match** (`scripts/prepare_clips.py`). A greedy
@@ -138,26 +150,45 @@ train/valid/test splits.
 | **total** | 156 | 52 | 87 | **295** | 224 | 71 |
 
 Some clips, including three whole matches, are reserved for testing and are never trained on in any
-fold (35 test clips in total). Detector images: 3,911 train, 627 validation, 424 test.
+fold (35 test clips in total). Detector images: 3,911 train in round 1 and 6,987 in round 2,
+627 validation, 424 test.
 
 ## 6. Results
 All tables can be rebuilt with `python scripts/make_report_tables.py`.
 
 ### 6.1 Detector (424 held-out test images)
-| class | mAP50-95 |
-|---|---|
-| batter | 84.1% |
-| wicketkeeper | 79.2% |
-| umpire | 86.6% |
-| other | 82.9% |
-| **all** | **83.2%** |
+Both rounds are scored with the same code on the same test images. For the comparison, the round 2 bowler counts as
+`other`, as in round 1.
 
-mAP50 97.6%, precision 95.0%, recall 95.1%. Training ran all 60 epochs. The best epoch was 59, with
-validation mAP50-95 of 82.8% (curves in `outputs/detector_training/results.png`).
+| mAP50-95 | round 1 | round 2 | round 2, all 5 classes (final) |
+|---|---|---|---|
+| batter | 82.4% | 82.7% | 82.7% |
+| wicketkeeper | 78.3% | 78.2% | 78.2% |
+| umpire | 86.7% | 86.5% | 86.5% |
+| bowler | – | – | 81.5% |
+| other | 82.0% | 82.0% | 84.1% |
+| **all** | **82.3%** | **82.4%** | **82.6%** |
+
+Final model: mAP50 96.6%, precision 93.5%, recall 93.3%. Round 2 is no better on the old classes. What it adds:
+
+| | round 1 | round 2 |
+|---|---|---|
+| signalling umpires found (143 images, confidence 0.25) | 29% | 99% |
+| frames with an umpire labelled, delivery shots of the 10 demo clips | 627 of 867 | 694 of 867 |
+| the same, in m0037, where the umpire signals wide | 193 of 250 | 250 of 250 |
+
+The demo counts include the role rules, which also changed between the rounds. They went down slightly in two clips
+(a0074 from 32 to 26 frames, a0005 from 33 to 31).
 
 **These scores are optimistic.** The public datasets contain many near-identical frames from the same
-videos and keep their original splits, so similar frames may be in both training and test. On our
+videos and keep their original splits, so similar frames may be in both training and test. This is also true for the
+143 signal images, which come from the same dataset as the added umpire images. On our
 broadcast clips the detector is clearly weaker (see 6.4).
+
+Round 1 trained for 60 epochs and round 2 for 30. Curves: `outputs/detector_training/` and
+`outputs/detector_training_v2/`. Comparison: `outputs/metrics/round2_detector_comparison.json`. Ultralytics' own
+scoring gave round 1 83.2% (mAP50 97.6%). Our scoring code gives slightly lower numbers, so only compare numbers
+within the table.
 
 ### 6.2 Outcome classifier (final model)
 | set | accuracy | macro-F1 |
@@ -227,6 +258,18 @@ repeated the main comparison over several random seeds (CV, mean of single model
 final model's gain comes from averaging three models. Averaging three v1 models gives 0.720, 0.702 and 0.677 in
 three trials, against 0.748, 0.722 and 0.730 for the gated model.
 
+**Close-ups from the round 2 detector.** We also remade all close-ups with the better detector and retrained with six
+random seeds on the same folds. The result is a tie:
+
+| close-ups from | CV macro-F1, mean of 6 single models | 6 models averaged: CV accuracy | macro-F1 | leg-bye recall |
+|---|---|---|---|---|
+| round 1 (used) | 0.725 | 76.3% | 0.743 | 0.52 |
+| round 2 | 0.726 | 76.6% | 0.745 | 0.52 |
+
+With the final recipe (3 models), round 2 close-ups gave a CV macro-F1 of 0.736 and 79.3% on the test clips, against
+0.748 and 80.5%. Because nothing improved, we kept the outcome model as it was. Finding the umpire more often is
+therefore not enough. The number of clips is more likely the limit, especially for leg byes.
+
 **What did not improve.** Test leg-bye recall stays at 2 of 7, and wides drop from 18 to 17 of 25. On the
 35 test-only clips the final model gets 24 right, one fewer than v1. The design was chosen on cross-validation,
 whose folds include the test clips, so these numbers may be slightly optimistic.
@@ -250,8 +293,10 @@ whose folds include the test clips, so these numbers may be slightly optimistic.
 In m0037 the umpire clearly signals wide and the close-up shows it, but the model still says leg bye. A likely
 reason is that this match, filmed from behind the striker, looks like other leg-bye clips in the data.
 
-What still goes wrong in them: an umpire is labelled "other" for part of m0024, fielders are sometimes labelled as
-batter or keeper after the ball is played, the umpire is often lost while signalling, distant fielders and big close-ups often get no box, and at least one camera cut is missed.
+What still goes wrong in them: after the camera zooms out in m0024 the umpire is labelled "bowler", and later "other".
+Outside the delivery shot, roles are often wrong: fielders or spectators labelled as umpire (m0009, a0075), a batter in
+close-up labelled as keeper (a0075), and a fielder labelled as a batter (m0050, m0064). Distant fielders and big
+close-ups often get no box, and at least one camera cut is missed.
 
 ## 7. Assumptions
 - The footage is standard broadcast coverage, with the main delivery shot filmed end-on. Side-on views are not handled.
@@ -268,12 +313,12 @@ batter or keeper after the ball is played, the umpire is often lost while signal
 - Some Kaggle training and test clips probably come from the same matches, because the dataset doesn't say.
 - The classifier sees the whole frame, including the scoreboard, and may use it as a cue.
 - **Event time** is estimated from attention, not learned.
-- **Detector domain gap**: it was trained mostly on wide pitch views with umpires standing still.
+- **Detector domain gap**: it was trained mostly on wide pitch views. Close-ups, replays and crowd shots are rare in its data.
 - **Camera cuts**: IDs only stay consistent within a shot, and some cuts are missed.
 
 ## 9. Improvements and next steps
-- Add frames from our own clips to the detector training set, mainly signalling umpires,
-  close-ups and distant fielders.
+- Add frames from our own clips to the detector training set, mainly close-ups,
+  replays and distant fielders.
 - Collect more leg byes from more matches.
 - Mask the scoreboard, to check how much the classifier relies on it.
 - Ball detection and trajectory features (for example, the ball passing wide of the
@@ -297,5 +342,7 @@ batter or keeper after the ball is played, the umpire is often lost while signal
    fusion did, and it became the final model.
 7. **Roles per shot**: striker and non-striker labels still flickered in the demo videos, so roles are now decided once
    per camera shot.
-8. **Class-score adjustment** (a bias per class, fitted with nested cross-validation) gave no gain: macro-F1 0.746
+8. **Detector round 2**: the bowler became its own class and signalling umpires were added to the training images. It
+   replaced round 1 for boxes and roles, but made no difference to the outcome model.
+9. **Class-score adjustment** (a bias per class, fitted with nested cross-validation) gave no gain: macro-F1 0.746
    against 0.748 without it. Not used.

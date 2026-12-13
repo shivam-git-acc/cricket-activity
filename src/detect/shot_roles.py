@@ -23,6 +23,7 @@ import numpy as np
 from .roles import Detection
 
 CAPS = {"batter": 2, "wicketkeeper": 1, "umpire": 2, "bowler": 1}
+MIN_SHARE = 0.15       # votes a class needs to be considered for a player at all
 JUMP_IOU = 0.3         # a box that overlaps its previous one less than this has jumped
 SECOND_BATTER = 0.25   # batter votes a player needs to be picked as the missing second batter
 
@@ -73,38 +74,47 @@ def _together(a: _Part, b: _Part) -> list[int]:
 
 
 def _assign_classes(parts: list[_Part]):
-    """Give every part its best class, respecting how many of each can be on screen together."""
-    options = sorted(((v, i, c) for i, p in enumerate(parts) for c, v in p.votes.items() if c != "other"), reverse=True)
-    best = [max(p.votes, key=p.votes.get) for p in parts]
-    done: set[int] = set()
+    """Choose the classes that together keep the most votes without putting too many of one on screen."""
+    if not parts:
+        return
+    first = min(min(p.dets) for p in parts)
+    seen = np.zeros((len(parts), max(max(p.dets) for p in parts) - first + 1))
+    for i, p in enumerate(parts):
+        seen[i, [f - first for f in p.dets]] = 1
+    options = [[c for c in (*CAPS, "other") if c == "other" or p.share(c) >= MIN_SHARE] for p in parts]
+    for p, opt in zip(parts, options):
+        p.cls = max(opt, key=lambda c: p.votes.get(c, 0.0))
+    count = {c: sum((seen[i] for i, p in enumerate(parts) if p.cls == c), np.zeros(seen.shape[1])) for c in CAPS}
+
+    def gain(change: dict[int, str]) -> float:
+        """Change in (votes kept - one per person over the limit per frame) if these parts change class."""
+        g = sum(parts[i].votes.get(c, 0.0) - parts[i].votes.get(parts[i].cls, 0.0) for i, c in change.items())
+        for k in {parts[i].cls for i in change} | set(change.values()):
+            if k == "other":
+                continue
+            new = count[k] + sum(seen[i] * ((c == k) - (parts[i].cls == k)) for i, c in change.items())
+            g += np.maximum(count[k] - CAPS[k], 0).sum() - np.maximum(new - CAPS[k], 0).sum()
+        return g
+
+    n = len(parts)
+    near = [(i, j) for i in range(n) for j in range(i + 1, n) if (seen[i] * seen[j]).any()]
+    for _ in range(50):
+        moves = [{i: c} for i in range(n) for c in options[i] if c != parts[i].cls]
+        moves += [{i: c, j: e} for i, j in near for c in options[i] for e in options[j]
+                  if c != parts[i].cls and e != parts[j].cls]
+        best = max(moves, key=gain, default=None)
+        if best is None or gain(best) <= 1e-6:
+            break
+        for i, c in best.items():
+            if parts[i].cls != "other":
+                count[parts[i].cls] = count[parts[i].cls] - seen[i]
+            if c != "other":
+                count[c] = count[c] + seen[i]
+            parts[i].cls = c
 
     def room(i: int, c: str) -> bool:
-        p, need = parts[i], max(3, 0.2 * len(parts[i].dets))
-        same = [q for j, q in enumerate(parts) if j in done and q.cls == c and len(_together(p, q)) >= need]
-        if len(same) < CAPS[c]:
-            return True
-        crowd = sum(all(f in q.dets for q in same[:CAPS[c]]) for f in p.dets)    # really all there at once?
-        return len(same) == CAPS[c] and crowd < need
+        return (count[c] * seen[i] >= CAPS[c]).sum() < 0.2 * seen[i].sum()
 
-    for _, i, c in options:                           # strongest evidence first
-        if i in done or best[i] != c:
-            continue
-        if room(i, c):
-            parts[i].cls = c
-            done.add(i)
-        elif c == "batter":                           # a third batter: is one of the three really the keeper?
-            trio = [i] + [j for j in done if parts[j].cls == "batter" and _together(parts[i], parts[j])]
-            k = max(trio, key=lambda j: parts[j].share("wicketkeeper"))
-            if parts[k].share("wicketkeeper") >= 0.15:
-                done.discard(k)
-                if room(k, "wicketkeeper"):
-                    parts[k].cls = "wicketkeeper"
-                    done.add(k)
-                    if k != i and room(i, "batter"):
-                        parts[i].cls = "batter"
-                        done.add(i)
-                elif k != i:
-                    done.add(k)
     # two batters are always on the pitch: look for a missing one when the view is wide
     for a in [p for p in parts if p.cls == "batter"]:
         need = 0.5 * len(a.dets)
@@ -118,7 +128,9 @@ def _assign_classes(parts: list[_Part]):
             def fit(q: _Part) -> float:               # batter votes, and standing at the other end
                 gap = np.median([abs(q.dets[f].box[3] - a.dets[f].box[3]) / _height(a.dets[f]) for f in _together(a, q)])
                 return q.votes["batter"] * (0.5 + min(1.0, float(gap)))
-            max(cand, key=fit).cls = "batter"
+            new = max(cand, key=fit)
+            new.cls = "batter"
+            count["batter"] = count["batter"] + seen[next(i for i, q in enumerate(parts) if q is new)]
 
 
 def _foot(d: Detection) -> np.ndarray:
@@ -149,7 +161,7 @@ def _split_batters(parts: list[_Part], fps: float) -> dict[int, tuple[str, float
             frames = _together(a, b)
             if len(frames) < 3:
                 continue
-            view = ev = total = 0.0
+            view = run_up = ev = total = 0.0
             for f in frames:
                 w = 0.5 ** ((f - frames[0]) / fps)    # the first second or so matters most
                 da, db = a.dets[f], b.dets[f]
@@ -162,15 +174,16 @@ def _split_batters(parts: list[_Part], fps: float) -> dict[int, tuple[str, float
                     if lo - reach < _foot(u)[0] < hi + reach:
                         near, away = max(da.box[3], db.box[3]), min(da.box[3], db.box[3])
                         view += w * np.sign(abs(u.box[3] - away) - abs(u.box[3] - near))
-            if view < -0.2 * total:
+                for u in _at(parts, "bowler", f):     # so is the bowler, at least until the ball is bowled
+                    near, away = max(da.box[3], db.box[3]), min(da.box[3], db.box[3])
+                    run_up += w * np.sign(abs(u.box[3] - away) - abs(u.box[3] - near))
+            if view < -0.2 * total or (abs(view) <= 0.2 * total and run_up < -0.4 * total):
                 ev = -ev                              # camera behind the striker
             for f in frames:
                 w = 0.5 ** ((f - frames[0]) / fps)
                 pa, pb = _foot(a.dets[f]), _foot(b.dets[f])
                 for k in _at(parts, "wicketkeeper", f):       # the keeper stands behind the striker
                     ev += 0.5 * w * np.sign(np.linalg.norm(pb - _foot(k)) - np.linalg.norm(pa - _foot(k)))
-                for k in _at(parts, "bowler", f):             # the bowler starts at the non-striker's end
-                    ev += 0.5 * w * np.sign(np.linalg.norm(pa - _foot(k)) - np.linalg.norm(pb - _foot(k)))
             pair[x, y] = (ev / total, len(frames))
         # a batter seen without the other one
         p, s = parts[i], []
@@ -208,6 +221,23 @@ def _split_batters(parts: list[_Part], fps: float) -> dict[int, tuple[str, float
     return out
 
 
+def _keeper_at_wrong_end(parts: list[_Part], ends: dict[int, tuple[str, float]]):
+    """The keeper stands behind the striker, so a "keeper" at the non-striker's end is the umpire."""
+    strikers = [parts[i] for i, (r, _) in ends.items() if r == "striker"]
+    others = [parts[i] for i, (r, _) in ends.items() if r == "non_striker"]
+    for k in parts:
+        if k.cls != "wicketkeeper" or k.share("umpire") < 0.1:
+            continue
+        wrong = []
+        for a, b in product(strikers, others):
+            for f in k.dets.keys() & a.dets.keys() & b.dets.keys():
+                y = k.dets[f].box[3]
+                wrong.append(abs(y - b.dets[f].box[3]) < abs(y - a.dets[f].box[3]))
+        umpires = sum(bool(_at(parts, "umpire", f)) for f in k.dets)
+        if len(wrong) >= 0.5 * len(k.dets) and np.mean(wrong) > 0.8 and umpires < 0.2 * len(k.dets):
+            k.cls = "umpire"
+
+
 def assign_shot_roles(frames: list[list[Detection]], cuts: list[int], fps: float, min_part_s: float = 1.0):
     """Set `role` and `role_conf` on every detection. `cuts` are the first frames of new camera shots."""
     edges = [0, *cuts, len(frames)]
@@ -219,6 +249,7 @@ def assign_shot_roles(frames: list[list[Detection]], cuts: list[int], fps: float
         parts = [p for seq in tracks.values() for p in _split_track(seq, max(3, int(min_part_s * fps)))]
         _assign_classes(parts)
         ends = _split_batters(parts, fps)
+        _keeper_at_wrong_end(parts, ends)
         for i, p in enumerate(parts):
             role, sure = ends.get(i, (p.cls, 1.0))
             scale = p.share(p.cls) ** 0.5 * (0.5 + 0.5 * sure)

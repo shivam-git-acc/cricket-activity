@@ -21,6 +21,19 @@
 
 mAP50 97.6%, precision 95.0%, recall 95.1%
 
+### detector_roles_v2 (test split)
+
+| class | mAP50-95 |
+|---|---|
+| batter | 82.7% |
+| wicketkeeper | 78.2% |
+| umpire | 86.5% |
+| other | 84.1% |
+| bowler | 81.5% |
+| **all** | 82.6% |
+
+mAP50 96.6%, precision 93.5%, recall 93.3%
+
 ### Outcome classifier
 
 | model | CV accuracy | CV macro-F1 | test accuracy | test macro-F1 |
