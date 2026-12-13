@@ -1,0 +1,29 @@
+# Player roles (detector classes, index order matters)
+roles:
+  - striker
+  - non_striker
+  - umpire
+  - wicketkeeper
+  - other
+
+# Delivery outcome classes (clip classifier)
+activities:
+  - normal
+  - wide
+  - legbye
+  - four
+  - six
+
+# BGR colours for overlays
+role_colors:
+  striker: [0, 200, 255]
+  non_striker: [0, 140, 255]
+  umpire: [255, 255, 255]
+  wicketkeeper: [255, 80, 0]
+  other: [160, 160, 160]
+activity_colors:
+  normal: [200, 200, 200]
+  wide: [0, 255, 255]
+  legbye: [255, 0, 255]
+  four: [0, 255, 0]
+  six: [0, 0, 255]

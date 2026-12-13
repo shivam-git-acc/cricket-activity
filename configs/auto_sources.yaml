@@ -1,0 +1,59 @@
+# Sources for scripts/auto_clips.py.
+# mode "compilation": every delivery in the video gets `label`.
+# mode "captions":    labels come from commentary auto-captions (normal highlights).
+# `queries` are YouTube searches (top `results` videos); `urls` are explicit videos.
+# Use different series/teams across queries so there are many distinct match_ids.
+# `title_must_match` (regex, case-insensitive): search results whose title does not match are skipped.
+max_video_minutes: 20
+
+sources:
+  - mode: compilation
+    label: six
+    title_must_match: 'six|sixes|maximum'
+    results: 4
+    queries:
+      - "all sixes highlights ODI"
+      - "every six T20 world cup highlights"
+  - mode: compilation
+    label: four
+    title_must_match: '\bfours\b|\bfour\b|boundar'
+    results: 4
+    queries:
+      - "all fours highlights ODI"
+      - "every four test match highlights"
+  - mode: compilation
+    label: wide
+    title_must_match: '\bwides?\b'
+    results: 2
+    queries:
+      - "wide ball compilation cricket"
+  - mode: compilation
+    label: legbye
+    title_must_match: 'leg[ -]?byes?'
+    results: 3
+    queries:
+      - "leg bye cricket compilation"
+      - "leg byes highlights cricket"
+  - mode: mine              # rare events: search captions of long videos, download only the hits
+    label: legbye
+    title_must_match: '^(?!.*(fifa|football|soccer|rugby|baseball|hockey|ea sports|cricket 2\d\b))'
+    results: 10
+    max_video_minutes: 600
+    queries: &long_matches
+      - "cricket full match replay ODI"
+      - "cricket full match replay T20 World Cup"
+      - "cricket extended highlights ODI english commentary"
+      - "county cricket full day live stream commentary"
+      - "women's cricket full match replay"
+      - "BBL full match replay cricket"
+  - mode: mine
+    label: wide
+    title_must_match: '^(?!.*(fifa|football|soccer|rugby|baseball|hockey|ea sports|cricket 2\d\b))'
+    results: 10
+    max_video_minutes: 600
+    queries: *long_matches
+  - mode: captions          # gives normal deliveries plus extra labelled events
+    results: 6
+    queries:
+      - "full over highlights ODI ball by ball"
+      - "first over full highlights T20"

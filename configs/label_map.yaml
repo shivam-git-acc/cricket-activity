@@ -1,0 +1,32 @@
+# Maps class names from public datasets (lower-cased, spaces -> _) onto the
+# detector classes. Any name not listed here is DROPPED (e.g. ball, bat, stumps).
+# Striker vs non-striker is NOT a detector class: both are "batter", and the
+# role logic (src/detect/roles.py) splits them using pitch geometry and tracking.
+detector_classes: [batter, wicketkeeper, umpire, other]
+
+map:
+  batsman: batter
+  batter: batter
+  batsmen: batter
+  striker: batter
+  non_striker: batter
+  non-striker: batter
+  nonstriker: batter
+  stiker: batter          # typo in bowling-speed dataset
+  non-stiker: batter
+  runner: batter
+  wicketkeeper: wicketkeeper
+  wicket_keeper: wicketkeeper
+  wicket-keeper: wicketkeeper
+  keeper: wicketkeeper
+  umpire: umpire
+  umpires: umpire
+  bowler: other
+  fast_bowler: other
+  spin_bowler: other
+  fielder: other
+  fielders: other
+  players: other
+  player: other
+  person: other
+  other: other

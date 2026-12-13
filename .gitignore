@@ -1,0 +1,18 @@
+# raw / derived media (not redistributed)
+data/raw/
+data/clips/
+data/frames/
+data/datasets/
+runs/
+*.mp4
+!outputs/demo/*.mp4
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.venv/
+data/features/
+/yolo11s-pose.pt
+data/features_crops/
+data/review/
+/outputs/*.log

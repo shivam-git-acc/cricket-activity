@@ -1,0 +1,285 @@
+# Technical Report: Cricket Activity Tagger
+
+## 1. Problem
+Given broadcast cricket footage, the system must:
+1. classify the outcome of a delivery (**wide, leg bye, boundary four/six**, plus a
+   **normal** class for every other delivery),
+2. detect every person on the field, assign a role (**striker, non-striker, umpire,
+   wicketkeeper, other**), keep identities consistent across frames, and report confidences,
+3. render the result as overlaid MP4 video plus per-frame CSV/JSON.
+
+## 2. System overview
+```
+video ─┬─► [pass 1] frame sampler ─► DINOv2 scene embedding + pose signal ──────────┐
+       │              └► our detector ─► umpire & striker close-ups ─► DINOv2 ─► gate ┴► temporal classifier ─► outcome + event
+       └─► [pass 2] YOLO11 (4 classes) ─► ByteTrack (reset at cuts) ─► RoleAssigner ─► roles + IDs + conf
+                                                                              └──────► overlay renderer ─► MP4 / CSV / JSON
+```
+
+## 3. Player detection, tracking and roles
+**Detector.** YOLO11m, initialised from COCO and fine-tuned on four classes:
+`batter, wicketkeeper, umpire, other`. We did not train striker and non-striker as
+separate detector classes on purpose. A batter looks the same whichever end they are
+at. The difference is *where* they stand, which is a geometric fact and not an
+appearance one. Two of the public datasets do label the two batters separately, but we merged
+both labels into `batter`. We have not measured the accuracy of the striker rule on its own, only checked it by eye.
+
+**Tracking.** ByteTrack (`configs/bytetrack_cricket.yaml`) with a 60-frame track buffer.
+Fielders stand still for long periods and get briefly hidden behind each other, so
+tracks need to stay alive through short gaps.
+
+**Camera cuts (`src/detect/shots.py`).** A cut is flagged when the colour layout (three-part
+hue-saturation histogram) and the pixels both change sharply. Tracks and roles are then reset,
+so an ID can't carry over to a different person in the next shot. Track IDs are never reused
+within a video.
+
+**Role assignment (`src/detect/roles.py`).**
+1. *Temporal voting*: each track keeps an exponentially decayed, confidence-weighted
+   histogram of detector classes. Its class is the argmax, so a single misdetection
+   can't flip it.
+2. *Field constraints*: at most 2 batters, 1 wicketkeeper and 2 umpires per frame.
+   Extra tracks go to `other`, and the highest-confidence tracks win.
+3. *Striker / non-striker split*: in the usual end-on view (camera behind the bowler) the striker
+   is at the far end, so the batter whose feet are higher in the image is the striker, and being
+   close to the wicketkeeper adds evidence. Some broadcasts film from behind the striker instead.
+   The main umpire always stands at the bowler's end, so when the umpire is beyond both batters
+   the rule is reversed. The view is remembered for the whole shot, and the evidence is
+   accumulated per track with decay, so the labels stay stable.
+4. *Role confidence* = detector confidence × √(class-vote share) × end-assignment certainty.
+
+## 4. Delivery outcome classification
+**Classes**: normal, wide, legbye, four, six. A *normal* class is essential: without
+it, every delivery would be forced into one of the three target outcomes.
+
+**Features (per frame, 24 frames per clip)**
+- *Appearance*: frozen DINOv2-small, using the CLS token and mean patch token
+  (768-d). This captures scene context such as boundary-rope shots, crowd shots,
+  batters running, close-ups of the umpire, and the ball hitting the pad.
+- *Umpire signal* (10-d): YOLO11-pose keypoints of the person with the strongest arm
+  gesture in the frame. The features are wrist height relative to the shoulders,
+  horizontal arm reach, arm elevation angle, knee raise, hand-to-knee distance, and
+  two binary pose flags (arms straight out = wide, both arms up = six). These encode
+  the signals defined in the Laws of Cricket, which are the most reliable cue for
+  wides and leg byes.
+
+- *Umpire and striker close-ups* (2 × 768-d): our own detector finds the umpire and the striker, and we
+  embed a full-resolution crop of each with DINOv2. In a wide shot both are a few dozen pixels tall, so the
+  whole-frame embedding can't show a hand signal. No pose rules are used: the model learns from pixels.
+  If the umpire is lost for a few frames, which often happens while they signal, the box is borrowed
+  from a nearby frame of the same shot.
+
+**Gated fusion (our design, `GatedCloseupClassifier`)**: each close-up is squeezed to 48 dims, and a
+learned gate decides per frame how much of it to add to the scene features. During training a close-up is
+hidden 20% of the time, so the model also works without it. The outputs of three models trained
+with different random seeds are averaged.
+
+**Temporal model**: LayerNorm → linear projection (256) + learned positional embedding →
+2 residual 1D-conv blocks → BiGRU → attention pooling → linear classifier .
+The attention weights also show *when* the decisive moment happened.
+
+**Training**: AdamW (lr 1e-3, wd 1e-2, one-cycle schedule), 60 epochs, class-weighted
+cross-entropy with label smoothing 0.1. Augmentation: 6 pre-extracted views per clip
+(random temporal crop of 0–12 % at each end plus jittered frame positions) and
+Gaussian feature noise. Clips longer than 5 s get 2 more views cut to a 1.8–3.5 s window, so that
+clip length can't be used as a shortcut.
+
+**Inference on long videos**: a 6 s sliding window with a 1 s stride. Each frame's
+probabilities are averaged over the windows that cover it. Consecutive frames whose
+top class is a non-normal outcome with ≥ 0.5 confidence become an *event* segment,
+which is highlighted in the video. The classifier gives one answer per window, so the
+banner starts 0.5 s before the frame with the highest temporal attention. This is an estimate of the
+moment, because the model was never trained on event times. Clips of 12 s or less are treated as a single delivery.
+
+## 5. Data
+### 5.1 Sources
+| Data | Used for | Source | Licence |
+|---|---|---|---|
+| Cricket player detection sets | detector | Roboflow Universe: `cricket-jjknd/cricket-oftm6` (2297 imgs), `adrian-charan/cricket-player-detection-vpvg4` (947), `university-vzscu/bowling-speed-r3pce` (574), `richa/cricket_player_detection-uvr6z` (279), `admin-xy1st/cricket_players_detection` (199) | CC BY 4.0 (all five) |
+| Wide / legal-ball clips | outcome classifier | Kaggle: `shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls` (wide, legal→normal; LBW and no-ball dropped; mirrored duplicates removed) | CC0: Public Domain |
+| Delivery clips | outcome classifier | publicly available broadcast highlights on YouTube; URLs and timestamps in `data/clips_auto.csv` | used for non-commercial evaluation only. Raw video is not redistributed |
+| Pretrained weights | backbone | COCO YOLO11m / YOLO11s-pose (Ultralytics, AGPL-3.0), DINOv2-small (Meta, Apache-2.0) | as stated |
+
+### 5.2 Annotation methodology
+- **Clips**: built semi-automatically by `scripts/auto_clips.py`. It cuts videos into deliveries
+  and proposes a label from the video type or the commentary captions. The proposals were then
+  checked against contact sheets and the change in the on-screen score, and wrong or unclear
+  clips were corrected or dropped. A few leg byes are confirmed by commentary only. The Kaggle
+  clips keep their original folder labels and were not re-checked.
+- **Detector labels**: public datasets were remapped to our 4 classes
+  (`configs/label_map.yaml`). Ball, bat and stumps classes were dropped, and polygons
+  were converted to boxes. No frames from our own clips were added to the detector training set.
+
+### 5.3 Splits
+Clips are assigned to 5 folds **by match** (`scripts/prepare_clips.py`). A greedy
+assignment balances the label counts across folds, so no match appears in both
+training and test. Fold 0 is the held-out **test** set, fold 1 is **validation**,
+and folds 2–4 are **training**. Detector datasets keep their original
+train/valid/test splits.
+
+| class | train | val | test | total | YouTube | Kaggle |
+|---|---|---|---|---|---|---|
+| normal | 48 | 15 | 30 | 93 | 52 | 41 |
+| wide | 34 | 10 | 25 | 69 | 39 | 30 |
+| leg bye | 20 | 4 | 7 | 31 | 31 | 0 |
+| four | 33 | 11 | 12 | 56 | 56 | 0 |
+| six | 21 | 12 | 13 | 46 | 46 | 0 |
+| **total** | 156 | 52 | 87 | **295** | 224 | 71 |
+
+Some clips, including three whole matches, are reserved for testing and are never trained on in any
+fold (35 test clips in total). Detector images: 3,911 train, 627 validation, 424 test.
+
+## 6. Results
+All tables can be rebuilt with `python scripts/make_report_tables.py`.
+
+### 6.1 Detector (424 held-out test images)
+| class | mAP50-95 |
+|---|---|
+| batter | 84.1% |
+| wicketkeeper | 79.2% |
+| umpire | 86.6% |
+| other | 82.9% |
+| **all** | **83.2%** |
+
+mAP50 97.6%, precision 95.0%, recall 95.1%. Training ran all 60 epochs. The best epoch was 59, with
+validation mAP50-95 of 82.8% (curves in `outputs/detector_training/results.png`).
+
+**These scores are optimistic.** The public datasets contain many near-identical frames from the same
+videos and keep their original splits, so similar frames may be in both training and test. On our
+broadcast clips the detector is clearly weaker (see 6.4).
+
+### 6.2 Outcome classifier (final model)
+| set | accuracy | macro-F1 |
+|---|---|---|
+| 5-fold cross-validation by match (295 clips) | 76.6% | 0.748 |
+| held-out test (87 clips) | 80.5% | 0.739 |
+| the 35 test clips never used for training in any fold | 68.6% | – |
+| clip length only (sanity check, CV) | 33.6% | – |
+
+CV accuracy per fold ranges from 69% to 81%.
+
+| class | CV precision | CV recall | test precision | test recall | test clips |
+|---|---|---|---|---|---|
+| normal | 76.7% | 74.2% | 77.8% | 93.3% | 30 |
+| wide | 88.9% | 69.6% | 100.0% | 68.0% | 25 |
+| leg bye | 50.0% | 54.8% | 40.0% | 28.6% | 7 |
+| four | 78.3% | 83.9% | 73.3% | 91.7% | 12 |
+| six | 78.9% | 97.8% | 85.7% | 92.3% | 13 |
+
+**Only the requested classes** (wide, leg bye, four, six). A clip that is called normal counts as wrong:
+
+| set | clips | exact class | with four/six merged as boundary | normal kept as normal |
+|---|---|---|---|---|
+| CV | 202 | 77.7% | 80.7% | 74.2% |
+| test | 57 | 73.7% | 77.2% | 93.3% |
+
+Confusion matrices: `outputs/metrics/activity_cv_confusion.png`, `activity_test_confusion.png`.
+
+**Why the pose signal alone was not enough.** We measured how often each pose flag appears in the 16 sampled
+frames, by class (`scripts/pose_signal_stats.py`, share of clips):
+
+| class | wide pose | both arms up | hand near raised knee |
+|---|---|---|---|
+| normal | 0.03 | 0.28 | 0.12 |
+| wide | 0.13 | 0.10 | 0.09 |
+| leg bye | 0.00 | 0.03 | 0.16 |
+| four | 0.02 | 0.14 | 0.20 |
+| six | 0.02 | 0.35 | 0.26 |
+
+The knee tap is as common in fours and sixes as in leg byes. The person with the strongest arm gesture is
+often not the umpire, the umpire is small in wide shots, and 16 frames can miss a short signal.
+
+### 6.3 Umpire and striker close-ups
+The first version (v1) used only the scene and the pose signal, and found 35% of leg byes in cross-validation.
+We then added the close-ups. All versions use the same folds.
+
+| model | CV accuracy | CV macro-F1 | CV leg-bye recall | test accuracy | test macro-F1 |
+|---|---|---|---|---|---|
+| scene only, 16 frames | 71.5% | 0.686 | 35.5% | 73.6% | 0.661 |
+| scene + pose, 16 frames (v1) | 74.6% | 0.712 | 35.5% | 78.2% | 0.705 |
+| scene only, 24 frames | 74.2% | 0.710 | 35.5% | 79.3% | 0.732 |
+| scene + pose, 24 frames | 75.6% | 0.734 | 48.4% | 79.3% | 0.750 |
+| scene + close-ups concatenated, no pose | 70.2% | 0.680 | 41.9% | 75.9% | 0.699 |
+| scene + pose + close-ups concatenated | 73.9% | 0.720 | 51.6% | 78.2% | 0.706 |
+| **scene + pose + gated close-ups, 3 models (final)** | **76.6%** | **0.748** | **54.8%** | **80.5%** | 0.739 |
+
+All rows except the last are a single training run, and one run can move macro-F1 by 0.02 or more. So we
+repeated the main comparison over several random seeds (CV, mean of single models):
+
+| model | macro-F1, seeds 1–3 | macro-F1, 6 new seeds | leg-bye recall, 6 new seeds |
+|---|---|---|---|
+| scene + pose, 16 frames (v1) | 0.711 ± 0.009 | 0.695 ± 0.012 | 0.34 |
+| scene + pose, 24 frames | 0.713 ± 0.022 | not repeated | – |
+| gated close-ups | 0.732 ± 0.004 | 0.719 ± 0.011 | 0.45 |
+
+**Reading the result.** The gated close-ups give a small but repeatable gain, mostly in leg byes. Part of the
+final model's gain comes from averaging three models. Averaging three v1 models gives 0.720, 0.702 and 0.677 in
+three trials, against 0.748, 0.722 and 0.730 for the gated model.
+
+**What did not improve.** Test leg-bye recall stays at 2 of 7, and wides drop from 18 to 17 of 25. On the
+35 test-only clips the final model gets 24 right, one fewer than v1. The design was chosen on cross-validation,
+whose folds include the test clips, so these numbers may be slightly optimistic.
+
+### 6.4 Demo videos
+`outputs/demo/` has two test clips per class, chosen before looking at any prediction. The final model gets 7 of 10 right.
+
+| clip | actual | predicted | confidence |
+|---|---|---|---|
+| a0005 | four | four | 92% |
+| a0074 | four | four | 79% |
+| a0011 | six | six | 89% |
+| a0075 | six | six | 93% |
+| m0050 | wide | wide | 71% |
+| m0037 | wide | **leg bye** | 96% |
+| m0009 | leg bye | leg bye | 49% |
+| m0024 | leg bye | **normal** | 55% |
+| a0072 | normal | normal | 62% |
+| m0064 | normal | **leg bye** | 75% |
+
+In m0037 the umpire clearly signals wide and the close-up shows it, but the model still says leg bye. A likely
+reason is that this match, filmed from behind the striker, looks like other leg-bye clips in the data.
+
+What still goes wrong in them: a bowler is briefly labelled as umpire, the umpire is often lost while
+signalling, distant fielders and big close-ups often get no box, and at least one camera cut is missed.
+
+## 7. Assumptions
+- The footage is standard broadcast coverage, with the main delivery shot filmed end-on. Side-on views are not handled.
+- Each input clip holds at most one delivery, or a long video is processed with a sliding window.
+- The umpire's signal, or the boundary shot, appears inside the clip window.
+
+## 8. Limitations
+- **Small dataset** (tens of clips per class), so the metrics have wide confidence
+  intervals. We report cross-validation for that reason.
+- **Leg byes** are rare (31 clips, 7 in test) and visually subtle, so they are the weakest class.
+  One test clip is worth 14 points of recall.
+- **Source bias**: all Kaggle clips are about 2 s long and only normal or wide, while YouTube clips are
+  about 10 s. Clip length alone reaches 33.6%, but other differences between the sources may still help the model.
+- Some Kaggle training and test clips probably come from the same matches, because the dataset doesn't say.
+- The classifier sees the whole frame, including the scoreboard, and may use it as a cue.
+- **Event time** is estimated from attention, not learned.
+- **Detector domain gap**: it was trained mostly on wide pitch views with umpires standing still.
+- **Camera cuts**: IDs only stay consistent within a shot, and some cuts are missed.
+
+## 9. Improvements and next steps
+- Add frames from our own clips to the detector training set, mainly signalling umpires,
+  close-ups and distant fielders.
+- Collect more leg byes from more matches.
+- Mask the scoreboard, to check how much the classifier relies on it.
+- Ball detection and trajectory features (for example, the ball passing wide of the
+  return crease).
+- End-to-end fine-tuning of a video transformer (VideoMAE) once there are a few
+  hundred clips per class.
+- Pitch/crease keypoint detection, to replace the image-space geometry heuristic
+  with real field coordinates.
+
+## 10. Development log
+1. **Dataset**: automatic delivery cutting and labelling, then score checks. One four/six label was corrected
+   during review, and a search of commentary captions raised the number of leg byes to 31.
+2. **Detector**: YOLO11m trained for 60 epochs on five merged public datasets.
+3. **Classifier v1**: DINOv2 + pose signal, with an appearance-only ablation.
+4. **First demo videos** showed the banner starting before the ball was bowled, duplicate boxes on one person,
+   and striker/non-striker swapped when the camera is behind the striker. All three were addressed, and tracking
+   now resets at camera cuts.
+5. **Error analysis**: in one missed wide, the umpire clearly signals but the detector loses them at that moment.
+   This led to the umpire and striker close-ups.
+6. **Close-ups**: simply concatenating them gave no clear gain (too many inputs for about 200 training clips). Gated
+   fusion did, and it became the final model.

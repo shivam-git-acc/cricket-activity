@@ -1,0 +1,9 @@
+path: /kaggle/working/cricket-activity-tagger/data/datasets/roles
+train: train/images
+val: val/images
+names:
+  0: batter
+  1: wicketkeeper
+  2: umpire
+  3: other
+test: test/images

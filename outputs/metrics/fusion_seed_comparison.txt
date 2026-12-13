@@ -1,0 +1,6 @@
+scene+pose t16 (current)     acc 0.741 F1 0.711±0.009 recall normal=0.74 wide=0.69 legbye=0.37 four=0.86 six=0.92 | seeds averaged: acc 0.749 F1 0.720 legbye 0.39 wide 0.67
+scene+pose t24               acc 0.740 F1 0.713±0.022 recall normal=0.72 wide=0.68 legbye=0.40 four=0.88 six=0.93 | seeds averaged: acc 0.736 F1 0.708 legbye 0.39 wide 0.71
+concat crops t24             acc 0.734 F1 0.719±0.014 recall normal=0.73 wide=0.60 legbye=0.55 four=0.85 six=0.92 | seeds averaged: acc 0.753 F1 0.746 legbye 0.68 wide 0.62
+umpire crop only t24         acc 0.549 F1 0.516±0.012 recall normal=0.70 wide=0.57 legbye=0.56 four=0.43 six=0.35 | seeds averaged: acc 0.566 F1 0.537 legbye 0.61 wide 0.58
+gated umpire+striker         acc 0.751 F1 0.732±0.004 recall normal=0.73 wide=0.68 legbye=0.53 four=0.84 six=0.95 | seeds averaged: acc 0.766 F1 0.748 legbye 0.55 wide 0.70
+gated umpire                 acc 0.742 F1 0.714±0.003 recall normal=0.75 wide=0.67 legbye=0.41 four=0.85 six=0.93 | seeds averaged: acc 0.749 F1 0.723 legbye 0.45 wide 0.68

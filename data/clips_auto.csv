@@ -1,0 +1,455 @@
+clip_id,source_url,match_id,start_time,end_time,label,notes
+a0001,https://www.youtube.com/watch?v=VEa1MwmQbss,yt_cwc2023,00:00:00.000,00:00:09.393,six,auto:compilation reviewed:score
+a0002,https://www.youtube.com/watch?v=VEa1MwmQbss,yt_cwc2023,00:00:09.093,00:00:21.593,six,auto:compilation reviewed:score
+a0003,https://www.youtube.com/watch?v=VEa1MwmQbss,yt_cwc2023,00:02:15.678,00:02:28.178,drop,auto:compilation reviewed:drop
+a0004,https://www.youtube.com/watch?v=VEa1MwmQbss,yt_cwc2023,00:03:08.230,00:03:20.730,drop,auto:compilation reviewed:drop
+a0005,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:00:01.300,00:00:13.000,four,auto:compilation was:six reviewed:score
+a0006,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:00:12.700,00:00:25.200,four,auto:compilation was:six reviewed:score
+a0007,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:00:27.500,00:00:35.620,four,auto:compilation was:six reviewed:score trimmed
+a0008,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:00:46.700,00:00:55.000,four,auto:compilation was:six reviewed:score
+a0009,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:00:54.700,00:01:02.280,six,auto:compilation reviewed:score trimmed
+a0010,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:01:13.100,00:01:24.600,four,auto:compilation was:six reviewed:score
+a0011,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:01:24.300,00:01:36.800,six,auto:compilation reviewed:score
+a0012,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:01:38.500,00:01:51.000,drop,auto:compilation reviewed:drop
+a0013,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:01:53.500,00:02:00.200,six,auto:compilation reviewed:score trimmed
+a0014,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:02:13.100,00:02:25.600,normal,auto:compilation was:six reviewed:score
+a0015,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:02:35.500,00:02:46.600,six,auto:compilation reviewed:score
+a0016,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:02:46.300,00:02:53.880,four,auto:compilation was:six reviewed:score trimmed
+a0017,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:02:58.500,00:03:04.800,six,auto:compilation reviewed:score trimmed
+a0018,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:03:18.300,00:03:27.820,six,auto:compilation reviewed:score trimmed
+a0019,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:03:38.700,00:03:51.200,six,auto:compilation reviewed:score
+a0020,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:03:52.300,00:04:01.600,six,auto:compilation reviewed:score
+a0021,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:04:01.300,00:04:11.600,six,auto:compilation reviewed:score
+a0022,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:04:11.300,00:04:21.200,four,auto:compilation was:six reviewed:score
+a0023,https://www.youtube.com/watch?v=zVXi7gf7i4Q,yt_zVXi7gf7i4Q,00:04:20.900,00:04:27.920,four,auto:compilation was:six reviewed:score trimmed
+a0024,https://www.youtube.com/watch?v=1Cp3HvwGFbc,yt_cwc2023,00:00:00.000,00:00:12.000,six,auto:compilation reviewed:score
+a0025,https://www.youtube.com/watch?v=1Cp3HvwGFbc,yt_cwc2023,00:00:16.500,00:00:29.000,six,auto:compilation reviewed:score
+a0026,https://www.youtube.com/watch?v=1Cp3HvwGFbc,yt_cwc2023,00:00:53.300,00:01:04.720,six,auto:compilation reviewed:score trimmed
+a0027,https://www.youtube.com/watch?v=IzC9EzDNL50,yt_IzC9EzDNL50,00:00:50.900,00:01:03.400,six,auto:compilation reviewed:score
+a0028,https://www.youtube.com/watch?v=IzC9EzDNL50,yt_IzC9EzDNL50,00:01:34.100,00:01:46.600,four,auto:compilation was:six reviewed:score
+a0029,https://www.youtube.com/watch?v=hGtMKmG4yaw,yt_hGtMKmG4yaw,00:00:00.000,00:00:09.060,six,auto:compilation reviewed:score trimmed
+a0030,https://www.youtube.com/watch?v=hGtMKmG4yaw,yt_hGtMKmG4yaw,00:04:20.100,00:04:32.600,drop,auto:compilation reviewed:drop
+a0031,https://www.youtube.com/watch?v=v4o0IeFrOwk,yt_v4o0IeFrOwk,00:06:17.900,00:06:30.400,six,auto:compilation reviewed:score
+a0032,https://www.youtube.com/watch?v=v4o0IeFrOwk,yt_v4o0IeFrOwk,00:06:44.100,00:06:56.600,six,auto:compilation reviewed:score
+a0033,https://www.youtube.com/watch?v=v4o0IeFrOwk,yt_v4o0IeFrOwk,00:07:46.500,00:07:59.000,six,auto:compilation reviewed:score
+a0034,https://www.youtube.com/watch?v=_zJUWoZdnu8,yt_cwc2023,00:00:00.000,00:00:09.184,six,auto:compilation reviewed:score
+a0035,https://www.youtube.com/watch?v=_zJUWoZdnu8,yt_cwc2023,00:00:08.884,00:00:21.384,six,auto:compilation reviewed:score
+a0036,https://www.youtube.com/watch?v=_zJUWoZdnu8,yt_cwc2023,00:00:22.648,00:00:34.508,six,auto:compilation reviewed:score trimmed
+a0037,https://www.youtube.com/watch?v=_zJUWoZdnu8,yt_cwc2023,00:01:39.183,00:01:51.683,six,auto:compilation reviewed:score
+a0038,https://www.youtube.com/watch?v=_zJUWoZdnu8,yt_cwc2023,00:03:01.557,00:03:14.057,drop,auto:compilation reviewed:drop
+a0039,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:01:05.900,00:01:18.400,drop,auto:compilation reviewed:drop
+a0040,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:01:19.300,00:01:28.660,four,auto:compilation reviewed:score trimmed
+a0041,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:01:42.100,00:01:48.720,four,auto:compilation reviewed:score trimmed
+a0042,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:01:53.700,00:02:06.200,drop,auto:compilation reviewed:drop
+a0043,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:02:19.100,00:02:31.600,drop,auto:compilation reviewed:drop
+a0044,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:02:33.500,00:02:46.000,drop,auto:compilation reviewed:drop
+a0045,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:02:49.100,00:02:57.800,drop,auto:compilation reviewed:drop
+a0046,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:02:57.500,00:03:06.780,four,auto:compilation reviewed:score trimmed
+a0047,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:03:11.300,00:03:17.760,six,auto:compilation was:four reviewed:score trimmed
+a0048,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:03:22.300,00:03:34.800,drop,auto:compilation reviewed:drop
+a0049,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:04:08.900,00:04:21.400,drop,auto:compilation reviewed:drop
+a0050,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:04:21.500,00:04:31.440,six,auto:compilation was:four reviewed:score trimmed
+a0051,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:04:40.100,00:04:52.600,drop,auto:compilation reviewed:drop
+a0052,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:05:00.300,00:05:12.800,drop,auto:compilation reviewed:drop
+a0053,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:05:13.700,00:05:25.600,four,auto:compilation reviewed:score
+a0054,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:05:25.300,00:05:37.800,drop,auto:compilation reviewed:drop
+a0055,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:05:40.300,00:05:52.800,drop,auto:compilation reviewed:drop
+a0056,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:05:55.500,00:06:08.000,drop,auto:compilation reviewed:drop
+a0057,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:06:09.500,00:06:22.000,normal,auto:compilation was:four reviewed:score
+a0058,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:06:54.700,00:07:04.200,drop,auto:compilation reviewed:drop
+a0059,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:07:03.900,00:07:16.400,drop,auto:compilation reviewed:drop
+a0060,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:07:24.500,00:07:31.320,four,auto:compilation reviewed:score trimmed
+a0061,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:07:37.500,00:07:43.760,four,auto:compilation reviewed:score trimmed
+a0062,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:07:50.900,00:08:00.220,six,auto:compilation was:four reviewed:score trimmed
+a0063,https://www.youtube.com/watch?v=lB26IfvfiWY,yt_lB26IfvfiWY,00:08:03.900,00:08:16.400,four,auto:compilation reviewed:score
+a0064,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:00:18.700,00:00:28.000,normal,auto:compilation was:four reviewed:score
+a0065,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:00:27.700,00:00:34.000,four,auto:compilation reviewed:score trimmed
+a0066,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:00:41.100,00:00:53.000,drop,auto:compilation reviewed:drop
+a0067,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:00:52.700,00:01:05.200,drop,auto:compilation reviewed:drop
+a0068,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:01:09.300,00:01:18.940,four,auto:compilation reviewed:score trimmed
+a0069,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:01:23.900,00:01:36.400,drop,auto:compilation reviewed:drop
+a0070,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:01:36.100,00:01:47.600,drop,auto:compilation reviewed:drop
+a0071,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:01:47.300,00:01:56.280,six,auto:compilation was:four reviewed:score trimmed
+a0072,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:01:56.700,00:02:04.320,normal,auto:compilation was:four reviewed:score trimmed
+a0073,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:02:17.100,00:02:29.600,drop,auto:compilation reviewed:drop
+a0074,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:02:31.500,00:02:44.000,four,auto:compilation reviewed:score
+a0075,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:02:55.700,00:03:04.600,six,auto:compilation was:four reviewed:score
+a0076,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:03:04.300,00:03:16.800,drop,auto:compilation reviewed:drop
+a0077,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:03:25.100,00:03:37.600,drop,auto:compilation reviewed:drop
+a0078,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:03:51.900,00:04:04.400,drop,auto:compilation reviewed:drop
+a0079,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:04:05.500,00:04:18.000,drop,auto:compilation reviewed:drop
+a0080,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:04:18.100,00:04:30.600,drop,auto:compilation reviewed:drop
+a0081,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:04:37.100,00:04:49.600,drop,auto:compilation reviewed:drop
+a0082,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:04:51.900,00:05:01.000,six,auto:compilation was:four reviewed:score
+a0083,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:05:00.700,00:05:13.200,drop,auto:compilation reviewed:drop
+a0084,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:05:32.900,00:05:45.400,drop,auto:compilation reviewed:drop
+a0085,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:05:56.100,00:06:04.500,six,auto:compilation was:four reviewed:score trimmed
+a0086,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:06:09.100,00:06:17.800,drop,auto:compilation reviewed:drop
+a0087,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:06:17.500,00:06:30.000,drop,auto:compilation reviewed:drop
+a0088,https://www.youtube.com/watch?v=NVc5w-6v3m8,yt_zVXi7gf7i4Q,00:06:44.300,00:06:52.500,four,auto:compilation reviewed:score trimmed
+a0089,https://www.youtube.com/watch?v=j6DOlr1wLA8,yt_j6DOlr1wLA8,00:05:51.900,00:06:04.400,drop,auto:compilation reviewed:drop
+a0090,https://www.youtube.com/watch?v=j6DOlr1wLA8,yt_j6DOlr1wLA8,00:14:04.700,00:14:17.200,drop,auto:compilation reviewed:drop
+a0091,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:00:16.900,00:00:29.400,drop,auto:compilation reviewed:drop
+a0092,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:00:34.100,00:00:45.600,drop,auto:compilation reviewed:drop
+a0093,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:00:45.300,00:00:57.800,drop,auto:compilation reviewed:drop
+a0094,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:01:04.700,00:01:17.200,six,auto:compilation was:four reviewed:score
+a0095,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:01:17.700,00:01:30.000,six,auto:compilation was:four reviewed:score
+a0096,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:01:29.700,00:01:38.000,four,auto:compilation reviewed:score
+a0097,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:01:37.700,00:01:48.200,normal,auto:compilation was:four reviewed:score
+a0098,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:01:47.900,00:01:56.400,four,auto:compilation reviewed:score trimmed
+a0099,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:02:00.900,00:02:13.400,drop,auto:compilation reviewed:drop
+a0100,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:02:13.300,00:02:25.800,six,auto:compilation was:four reviewed:score
+a0101,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:02:25.900,00:02:37.000,four,auto:compilation reviewed:score
+a0102,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:02:36.700,00:02:49.200,normal,auto:compilation was:four reviewed:score
+a0103,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:03:09.100,00:03:21.600,drop,auto:compilation reviewed:drop
+a0104,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:03:25.500,00:03:38.000,drop,auto:compilation reviewed:drop
+a0105,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:03:41.900,00:03:54.400,drop,auto:compilation reviewed:drop
+a0106,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:03:54.700,00:04:03.000,normal,auto:compilation was:four reviewed:score
+a0107,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:04:02.700,00:04:15.200,normal,auto:compilation was:four reviewed:score
+a0108,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:04:16.900,00:04:26.800,four,auto:compilation reviewed:score
+a0109,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:04:26.500,00:04:39.000,four,auto:compilation reviewed:score
+a0110,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:04:41.300,00:04:50.400,drop,auto:compilation reviewed:drop
+a0111,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:04:50.100,00:04:58.400,drop,auto:compilation reviewed:drop
+a0112,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:04:58.100,00:05:10.600,drop,auto:compilation reviewed:drop
+a0113,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:05:16.900,00:05:27.000,drop,auto:compilation reviewed:drop
+a0114,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:05:26.700,00:05:35.000,drop,auto:compilation reviewed:drop
+a0115,https://www.youtube.com/watch?v=UJzKMQ74eMY,yt_UJzKMQ74eMY,00:05:34.700,00:05:44.600,drop,auto:compilation reviewed:drop
+a0116,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:00:14.700,00:00:27.200,drop,auto:compilation reviewed:drop
+a0117,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:00:30.500,00:00:38.800,four,auto:compilation reviewed:score
+a0118,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:00:38.500,00:00:50.400,drop,auto:compilation reviewed:drop
+a0119,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:00:50.100,00:01:02.200,normal,auto:compilation was:four reviewed:score
+a0120,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:01:01.900,00:01:13.400,drop,auto:compilation reviewed:drop
+a0121,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:01:13.100,00:01:23.600,drop,auto:compilation reviewed:drop
+a0122,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:01:23.300,00:01:32.600,four,auto:compilation reviewed:score
+a0123,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:01:32.300,00:01:44.800,normal,auto:compilation was:four reviewed:score
+a0124,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:01:48.300,00:01:57.800,normal,auto:compilation was:four reviewed:score
+a0125,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:01:57.500,00:02:07.600,normal,auto:compilation was:four reviewed:score trimmed
+a0126,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:02:08.900,00:02:21.400,drop,auto:compilation reviewed:drop
+a0127,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:02:21.300,00:02:33.800,drop,auto:compilation reviewed:drop
+a0128,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:02:37.900,00:02:43.280,four,auto:compilation reviewed:score trimmed
+a0129,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:02:47.300,00:02:59.400,drop,auto:compilation reviewed:drop
+a0130,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:02:59.100,00:03:05.400,four,auto:compilation reviewed:score trimmed
+a0131,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:03:14.500,00:03:21.880,four,auto:compilation reviewed:score trimmed
+a0132,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:03:36.700,00:03:44.180,normal,auto:compilation was:four reviewed:score trimmed
+a0133,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:03:46.100,00:03:53.640,normal,auto:compilation was:four reviewed:score trimmed
+a0134,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:04:00.100,00:04:09.800,six,auto:compilation was:four reviewed:score
+a0135,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:04:09.500,00:04:22.000,drop,auto:compilation reviewed:drop
+a0136,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:04:23.500,00:04:32.800,drop,auto:compilation reviewed:drop
+a0137,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:04:32.500,00:04:40.000,six,auto:compilation was:four reviewed:score trimmed
+a0138,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:04:47.300,00:04:59.800,drop,auto:compilation reviewed:drop
+a0139,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:05:06.300,00:05:18.800,drop,auto:compilation reviewed:drop
+a0140,https://www.youtube.com/watch?v=wY6UyatwVTA,yt_wY6UyatwVTA,00:05:26.100,00:05:38.600,drop,auto:compilation reviewed:drop
+a0141,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:00:20.300,00:00:26.560,normal,auto:compilation was:four reviewed:score trimmed
+a0142,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:00:45.500,00:00:54.200,drop,auto:compilation reviewed:drop
+a0143,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:00:53.900,00:01:01.620,normal,auto:compilation was:four reviewed:score trimmed
+a0144,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:01:10.100,00:01:22.600,drop,auto:compilation reviewed:drop
+a0145,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:01:27.900,00:01:40.000,drop,auto:compilation reviewed:drop
+a0146,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:01:39.700,00:01:49.200,drop,auto:compilation reviewed:drop
+a0147,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:01:48.900,00:01:58.000,drop,auto:compilation reviewed:drop
+a0148,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:01:57.700,00:02:04.980,four,auto:compilation reviewed:score trimmed
+a0149,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:02:08.100,00:02:20.600,drop,auto:compilation reviewed:drop
+a0150,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:02:22.500,00:02:33.000,four,auto:compilation reviewed:score
+a0151,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:02:32.700,00:02:42.020,four,auto:compilation reviewed:score trimmed
+a0152,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:02:49.100,00:02:58.800,drop,auto:compilation reviewed:drop
+a0153,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:02:58.500,00:03:11.000,drop,auto:compilation reviewed:drop
+a0154,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:03:14.900,00:03:27.400,drop,auto:compilation reviewed:drop
+a0155,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:03:31.300,00:03:43.800,drop,auto:compilation reviewed:drop
+a0156,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:03:46.900,00:03:59.400,four,auto:compilation reviewed:score
+a0157,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:04:02.700,00:04:15.200,drop,auto:compilation reviewed:drop
+a0158,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:04:15.900,00:04:28.400,drop,auto:compilation reviewed:drop
+a0159,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:04:29.100,00:04:37.400,drop,auto:compilation reviewed:drop
+a0160,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:04:37.100,00:04:44.520,four,auto:compilation reviewed:score trimmed
+a0161,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:04:53.900,00:05:03.600,four,auto:compilation reviewed:score
+a0162,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:05:03.300,00:05:15.800,drop,auto:compilation reviewed:drop
+a0163,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:05:22.500,00:05:33.000,drop,auto:compilation reviewed:drop
+a0164,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:05:32.700,00:05:45.200,drop,auto:compilation reviewed:drop
+a0165,https://www.youtube.com/watch?v=EMnKUz18dG0,yt_EMnKUz18dG0,00:05:45.300,00:05:54.800,drop,auto:compilation reviewed:drop
+a0166,https://www.youtube.com/watch?v=RsnAYW7owMY,yt_RsnAYW7owMY,00:00:00.000,00:00:12.000,drop,auto:compilation reviewed:drop
+a0167,https://www.youtube.com/watch?v=RsnAYW7owMY,yt_RsnAYW7owMY,00:00:22.500,00:00:35.000,drop,auto:compilation reviewed:drop
+a0168,https://www.youtube.com/watch?v=RsnAYW7owMY,yt_RsnAYW7owMY,00:01:27.300,00:01:39.800,drop,auto:compilation reviewed:drop
+a0169,https://www.youtube.com/watch?v=RsnAYW7owMY,yt_RsnAYW7owMY,00:02:10.900,00:02:23.400,wide,auto:compilation reviewed:score
+a0170,https://www.youtube.com/watch?v=RsnAYW7owMY,yt_RsnAYW7owMY,00:02:48.900,00:02:59.200,drop,auto:compilation reviewed:drop
+a0171,https://www.youtube.com/watch?v=RsnAYW7owMY,yt_RsnAYW7owMY,00:02:58.900,00:03:11.400,drop,auto:compilation reviewed:drop
+a0172,https://www.youtube.com/watch?v=RsnAYW7owMY,yt_RsnAYW7owMY,00:03:17.100,00:03:29.600,drop,auto:compilation reviewed:drop
+a0173,https://www.youtube.com/watch?v=yF3Ss2e9KCk,yt_yF3Ss2e9KCk,00:00:09.224,00:00:19.662,drop,auto:compilation reviewed:drop
+a0174,https://www.youtube.com/watch?v=yF3Ss2e9KCk,yt_yF3Ss2e9KCk,00:00:19.362,00:00:31.862,drop,auto:compilation reviewed:drop
+a0175,https://www.youtube.com/watch?v=yF3Ss2e9KCk,yt_yF3Ss2e9KCk,00:00:36.948,00:00:49.448,drop,auto:compilation reviewed:drop
+a0176,https://www.youtube.com/watch?v=yF3Ss2e9KCk,yt_yF3Ss2e9KCk,00:01:44.190,00:01:53.593,drop,auto:compilation reviewed:drop
+a0177,https://www.youtube.com/watch?v=yF3Ss2e9KCk,yt_yF3Ss2e9KCk,00:01:53.293,00:02:05.793,drop,auto:compilation reviewed:drop
+a0178,https://www.youtube.com/watch?v=yF3Ss2e9KCk,yt_yF3Ss2e9KCk,00:02:07.983,00:02:20.483,drop,auto:compilation reviewed:drop
+a0179,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:00:00.000,00:00:12.000,drop,auto:compilation reviewed:drop
+a0180,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:00:24.300,00:00:36.800,drop,auto:compilation reviewed:drop
+a0181,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:00:38.100,00:00:50.600,drop,auto:compilation reviewed:drop
+a0182,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:00:58.100,00:01:10.600,drop,auto:compilation reviewed:drop
+a0183,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:01:17.700,00:01:30.200,drop,auto:compilation reviewed:drop
+a0184,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:02:10.100,00:02:22.600,drop,auto:compilation reviewed:drop
+a0185,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:02:32.500,00:02:45.000,drop,auto:compilation reviewed:drop
+a0186,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:04:51.700,00:05:02.800,drop,auto:compilation reviewed:drop
+a0187,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:05:02.500,00:05:15.000,drop,auto:compilation reviewed:drop
+a0188,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:05:23.900,00:05:35.000,drop,auto:compilation reviewed:drop
+a0189,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:05:34.700,00:05:47.200,drop,auto:compilation reviewed:drop
+a0190,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:05:53.300,00:06:05.800,drop,auto:compilation reviewed:drop
+a0191,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:06:31.700,00:06:44.200,drop,auto:compilation reviewed:drop
+a0192,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:06:56.700,00:07:09.200,drop,auto:compilation reviewed:drop
+a0193,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:07:32.700,00:07:41.000,drop,auto:compilation reviewed:drop
+a0194,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:07:40.700,00:07:53.200,drop,auto:compilation reviewed:drop
+a0195,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:08:24.300,00:08:36.800,drop,auto:compilation reviewed:drop
+a0196,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:08:54.900,00:09:07.400,drop,auto:compilation reviewed:drop
+a0197,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:09:16.300,00:09:28.800,drop,auto:compilation reviewed:drop
+a0198,https://www.youtube.com/watch?v=pgR3GMQEezA,yt_pgR3GMQEezA,00:09:41.300,00:09:53.800,drop,auto:compilation reviewed:drop
+a0199,https://www.youtube.com/watch?v=1J5EmD68aPk,yt_1J5EmD68aPk,00:01:30.700,00:01:43.200,drop,auto:compilation reviewed:drop
+a0200,https://www.youtube.com/watch?v=1J5EmD68aPk,yt_1J5EmD68aPk,00:01:59.100,00:02:11.600,drop,auto:compilation reviewed:drop
+a0201,https://www.youtube.com/watch?v=1J5EmD68aPk,yt_1J5EmD68aPk,00:03:33.700,00:03:46.200,drop,auto:compilation reviewed:drop
+a0202,https://www.youtube.com/watch?v=1J5EmD68aPk,yt_1J5EmD68aPk,00:04:20.500,00:04:33.000,drop,auto:compilation reviewed:drop
+a0203,https://www.youtube.com/watch?v=1J5EmD68aPk,yt_1J5EmD68aPk,00:07:26.100,00:07:38.600,drop,auto:compilation reviewed:drop
+a0204,https://www.youtube.com/watch?v=1J5EmD68aPk,yt_1J5EmD68aPk,00:08:49.900,00:09:02.400,drop,auto:compilation reviewed:drop
+a0205,https://www.youtube.com/watch?v=1J5EmD68aPk,yt_1J5EmD68aPk,00:09:25.100,00:09:37.600,drop,auto:compilation reviewed:drop
+a0206,https://www.youtube.com/watch?v=1J5EmD68aPk,yt_1J5EmD68aPk,00:10:30.500,00:10:43.000,drop,auto:compilation reviewed:drop
+a0207,https://www.youtube.com/watch?v=1J5EmD68aPk,yt_1J5EmD68aPk,00:10:55.100,00:11:07.600,drop,auto:compilation reviewed:drop
+a0208,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:00:46.500,00:00:59.000,drop,auto:compilation reviewed:drop
+a0209,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:01:17.900,00:01:30.400,drop,auto:compilation reviewed:drop
+a0210,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:02:20.700,00:02:33.200,drop,auto:compilation reviewed:drop
+a0211,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:02:49.700,00:03:02.200,drop,auto:compilation reviewed:drop
+a0212,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:03:24.100,00:03:36.600,drop,auto:compilation reviewed:drop
+a0213,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:03:38.300,00:03:46.600,drop,auto:compilation reviewed:drop
+a0214,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:03:46.300,00:03:58.800,drop,auto:compilation reviewed:drop
+a0215,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:04:59.700,00:05:12.200,drop,auto:compilation reviewed:drop
+a0216,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:06:39.300,00:06:51.800,drop,auto:compilation reviewed:drop
+a0217,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:06:57.300,00:07:09.800,drop,auto:compilation reviewed:drop
+a0218,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:07:41.300,00:07:52.000,drop,auto:compilation reviewed:drop
+a0219,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:07:51.700,00:08:04.200,drop,auto:compilation reviewed:drop
+a0220,https://www.youtube.com/watch?v=52l2TQIYkRM,yt_52l2TQIYkRM,00:08:40.300,00:08:52.800,drop,auto:compilation reviewed:drop
+a0221,https://www.youtube.com/watch?v=Qc1OHHeiQkY,yt_Qc1OHHeiQkY,00:03:50.531,00:03:59.640,drop,auto:captions reviewed:drop
+a0222,https://www.youtube.com/watch?v=Qc1OHHeiQkY,yt_Qc1OHHeiQkY,00:03:59.340,00:04:08.448,four,auto:captions was:normal reviewed:score
+a0223,https://www.youtube.com/watch?v=Qc1OHHeiQkY,yt_Qc1OHHeiQkY,00:04:08.148,00:04:17.057,four,auto:captions was:normal reviewed:score
+a0224,https://www.youtube.com/watch?v=Qc1OHHeiQkY,yt_Qc1OHHeiQkY,00:04:16.757,00:04:27.868,four,auto:captions was:normal reviewed:score
+a0225,https://www.youtube.com/watch?v=Qc1OHHeiQkY,yt_Qc1OHHeiQkY,00:04:27.568,00:04:40.068,drop,auto:captions reviewed:drop
+a0226,https://www.youtube.com/watch?v=Qc1OHHeiQkY,yt_Qc1OHHeiQkY,00:05:12.813,00:05:20.453,six,auto:captions was:normal reviewed:score trimmed
+a0227,https://www.youtube.com/watch?v=Qc1OHHeiQkY,yt_Qc1OHHeiQkY,00:05:39.440,00:05:51.940,drop,auto:captions reviewed:drop
+a0228,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:00:19.500,00:00:32.000,drop,auto:captions reviewed:drop
+a0229,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:00:42.900,00:00:55.400,four,auto:captions was:wide reviewed:score
+a0230,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:01:04.700,00:01:16.800,drop,auto:captions reviewed:drop
+a0231,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:01:16.500,00:01:29.000,four,auto:captions was:normal reviewed:score
+a0232,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:02:53.100,00:03:05.600,six,auto:captions was:normal reviewed:score
+a0233,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:03:33.100,00:03:45.600,six,auto:captions was:four reviewed:score
+a0234,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:04:00.700,00:04:13.200,normal,auto:captions reviewed:score
+a0235,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:04:20.500,00:04:29.940,four,auto:captions was:normal reviewed:score trimmed
+a0236,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:04:36.900,00:04:45.400,normal,auto:captions reviewed:score
+a0237,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:04:45.100,00:04:54.800,drop,auto:captions reviewed:drop
+a0238,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:04:54.500,00:05:07.000,drop,auto:captions reviewed:drop
+a0239,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:05:21.100,00:05:32.520,four,auto:captions was:normal reviewed:score trimmed
+a0240,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:05:39.700,00:05:52.200,drop,auto:captions reviewed:drop
+a0241,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:06:10.700,00:06:23.200,six,auto:captions was:normal reviewed:score
+a0242,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:06:30.900,00:06:43.400,four,auto:captions was:normal reviewed:score
+a0243,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:06:49.700,00:07:02.200,drop,auto:captions reviewed:drop
+a0244,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:07:07.100,00:07:18.600,normal,auto:captions was:four reviewed:score
+a0245,https://www.youtube.com/watch?v=ZT2ilX9MC1w,yt_ZT2ilX9MC1w,00:07:18.300,00:07:30.800,four,auto:captions was:normal reviewed:score
+a0246,https://www.youtube.com/watch?v=_-rx8NaLbBQ,yt__-rx8NaLbBQ,00:00:32.700,00:00:37.740,four,auto:captions reviewed:score trimmed
+a0247,https://www.youtube.com/watch?v=_-rx8NaLbBQ,yt__-rx8NaLbBQ,00:01:22.500,00:01:35.000,drop,auto:captions reviewed:drop
+a0248,https://www.youtube.com/watch?v=_-rx8NaLbBQ,yt__-rx8NaLbBQ,00:03:37.900,00:03:50.400,drop,auto:captions reviewed:drop
+a0249,https://www.youtube.com/watch?v=_-rx8NaLbBQ,yt__-rx8NaLbBQ,00:04:37.500,00:04:44.680,four,auto:captions was:normal reviewed:score trimmed
+a0250,https://www.youtube.com/watch?v=_-rx8NaLbBQ,yt__-rx8NaLbBQ,00:05:05.300,00:05:17.800,drop,auto:captions reviewed:drop
+a0251,https://www.youtube.com/watch?v=_-rx8NaLbBQ,yt__-rx8NaLbBQ,00:06:52.900,00:07:02.020,normal,auto:captions was:six reviewed:score trimmed
+a0252,https://www.youtube.com/watch?v=_-rx8NaLbBQ,yt__-rx8NaLbBQ,00:08:28.700,00:08:36.620,four,auto:captions was:six reviewed:score trimmed
+a0253,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:00:19.100,00:00:31.600,drop,auto:captions reviewed:drop
+a0254,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:00:34.900,00:00:47.400,six,auto:captions was:normal reviewed:score
+a0255,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:00:50.100,00:01:02.600,drop,auto:captions reviewed:drop
+a0256,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:02:45.300,00:02:54.000,six,auto:captions was:normal reviewed:score
+a0257,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:02:53.700,00:03:06.200,drop,auto:captions reviewed:drop
+a0258,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:03:15.300,00:03:27.800,four,auto:captions was:normal reviewed:score
+a0259,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:03:27.900,00:03:40.400,six,auto:captions was:four reviewed:score
+a0260,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:04:50.300,00:05:02.800,normal,auto:captions reviewed:score
+a0261,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:05:22.100,00:05:34.600,four,auto:captions reviewed:score
+a0262,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:06:09.300,00:06:16.900,four,auto:captions was:normal reviewed:score trimmed
+a0263,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:07:28.900,00:07:38.200,four,auto:captions was:normal reviewed:score trimmed
+a0264,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:08:20.900,00:08:33.400,drop,auto:captions reviewed:drop
+a0265,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:08:33.100,00:08:42.533,four,auto:captions was:normal reviewed:score trimmed
+a0266,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:09:36.700,00:09:49.200,drop,auto:captions reviewed:drop
+a0267,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:10:43.300,00:10:53.833,six,auto:captions was:normal reviewed:score trimmed
+a0268,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:11:01.700,00:11:12.800,six,auto:captions reviewed:score
+a0269,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:11:12.500,00:11:25.000,drop,auto:captions reviewed:drop
+a0270,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:11:44.500,00:11:57.000,drop,auto:captions reviewed:drop
+a0271,https://www.youtube.com/watch?v=cOM-piEatBI,yt_cOM-piEatBI,00:12:10.100,00:12:22.600,drop,auto:captions reviewed:drop
+a0272,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:00:41.500,00:00:50.400,drop,auto:captions reviewed:drop
+a0273,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:00:50.100,00:00:58.400,drop,auto:captions reviewed:drop
+a0274,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:00:58.100,00:01:10.600,six,auto:captions reviewed:score
+a0275,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:02:32.500,00:02:45.000,drop,auto:captions reviewed:drop
+a0276,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:03:37.100,00:03:49.600,drop,auto:captions reviewed:drop
+a0277,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:04:15.700,00:04:28.200,normal,auto:captions reviewed:score
+a0278,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:04:29.500,00:04:42.000,four,auto:captions reviewed:score
+a0279,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:05:15.700,00:05:28.200,normal,auto:captions reviewed:score
+a0280,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:05:58.500,00:06:11.000,six,auto:captions reviewed:score
+a0281,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:06:37.300,00:06:49.800,drop,auto:captions reviewed:drop
+a0282,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:08:31.300,00:08:43.800,four,auto:captions was:wide reviewed:score
+a0283,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:11:01.900,00:11:14.400,drop,auto:captions reviewed:drop
+a0284,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:12:18.300,00:12:30.800,normal,auto:captions reviewed:score
+a0285,https://www.youtube.com/watch?v=jPEnKqOsei0,yt_jPEnKqOsei0,00:12:54.700,00:13:07.200,drop,auto:captions reviewed:drop
+kgw0001,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs14 .mp4,kgw_legalballs14_,0,1.76,normal,kgw:Legal Balls/legalballs14 .mp4
+kgw0002,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs15.mp4,kgw_legalballs15,0,1.51,normal,kgw:Legal Balls/legalballs15.mp4
+kgw0003,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs16.mp4,kgw_legalballs16,0,1.70,normal,kgw:Legal Balls/legalballs16.mp4
+kgw0004,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs17.mp4,kgw_legalballs17,0,1.66,normal,kgw:Legal Balls/legalballs17.mp4
+kgw0005,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs18 .mp4,kgw_legalballs18_,0,1.42,normal,kgw:Legal Balls/legalballs18 .mp4
+kgw0006,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs19.mp4,kgw_legalballs19,0,3.19,normal,kgw:Legal Balls/legalballs19.mp4
+kgw0007,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs20 .mp4,kgw_legalballs20_,0,2.75,normal,kgw:Legal Balls/legalballs20 .mp4
+kgw0008,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs21 .mp4,kgw_legalballs21_,0,1.98,normal,kgw:Legal Balls/legalballs21 .mp4
+kgw0009,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs22.mp4,kgw_legalballs22,0,3.11,normal,kgw:Legal Balls/legalballs22.mp4
+kgw0010,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs23.mp4,kgw_legalballs23,0,2.10,normal,kgw:Legal Balls/legalballs23.mp4
+kgw0011,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs24 .mp4,kgw_legalballs24_,0,1.66,normal,kgw:Legal Balls/legalballs24 .mp4
+kgw0012,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs25 .mp4,kgw_legalballs25_,0,2.00,normal,kgw:Legal Balls/legalballs25 .mp4
+kgw0013,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs26.mp4,kgw_legalballs26,0,1.46,normal,kgw:Legal Balls/legalballs26.mp4
+kgw0014,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs27 .mp4,kgw_legalballs27_,0,1.66,normal,kgw:Legal Balls/legalballs27 .mp4
+kgw0015,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs28.mp4,kgw_legalballs28,0,2.23,normal,kgw:Legal Balls/legalballs28.mp4
+kgw0016,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs29.mp4,kgw_legalballs29,0,1.74,normal,kgw:Legal Balls/legalballs29.mp4
+kgw0017,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs30 .mp4,kgw_legalballs30_,0,1.06,normal,kgw:Legal Balls/legalballs30 .mp4
+kgw0018,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs40.mp4,kgw_legalballs40,0,1.70,normal,kgw:Legal Balls/legalballs40.mp4
+kgw0019,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs41.mp4,kgw_legalballs41,0,1.81,normal,kgw:Legal Balls/legalballs41.mp4
+kgw0020,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs42.mp4,kgw_legalballs42,0,1.70,normal,kgw:Legal Balls/legalballs42.mp4
+kgw0021,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs43.mp4,kgw_legalballs43,0,1.68,normal,kgw:Legal Balls/legalballs43.mp4
+kgw0022,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs44.mp4,kgw_legalballs44,0,1.70,normal,kgw:Legal Balls/legalballs44.mp4
+kgw0023,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs45.mp4,kgw_legalballs45,0,1.44,normal,kgw:Legal Balls/legalballs45.mp4
+kgw0024,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs46.mp4,kgw_legalballs46,0,1.36,normal,kgw:Legal Balls/legalballs46.mp4
+kgw0025,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs47.mp4,kgw_legalballs47,0,1.36,normal,kgw:Legal Balls/legalballs47.mp4
+kgw0026,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs48.mp4,kgw_legalballs48,0,1.42,normal,kgw:Legal Balls/legalballs48.mp4
+kgw0027,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs49.mp4,kgw_legalballs49,0,1.23,normal,kgw:Legal Balls/legalballs49.mp4
+kgw0028,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs50.mp4,kgw_legalballs50,0,1.68,normal,kgw:Legal Balls/legalballs50.mp4
+kgw0029,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs51.mp4,kgw_legalballs51,0,2.10,normal,kgw:Legal Balls/legalballs51.mp4
+kgw0030,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs52.mp4,kgw_legalballs52,0,1.89,normal,kgw:Legal Balls/legalballs52.mp4
+kgw0031,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs53t.mp4,kgw_legalballs53t,0,1.64,normal,kgw:Legal Balls/legalballs53t.mp4
+kgw0032,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs54 .mp4,kgw_legalballs54_,0,1.59,normal,kgw:Legal Balls/legalballs54 .mp4
+kgw0033,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs55.mp4,kgw_legalballs55,0,1.81,normal,kgw:Legal Balls/legalballs55.mp4
+kgw0034,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs57.mp4,kgw_legalballs57,0,2.02,normal,kgw:Legal Balls/legalballs57.mp4
+kgw0035,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/legalballs58.mp4,kgw_legalballs58,0,2.06,normal,kgw:Legal Balls/legalballs58.mp4
+kgw0036,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/v1_lb.mp4,kgw_v1_lb,0,0.96,normal,kgw:Legal Balls/v1_lb.mp4
+kgw0037,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/v2_lb.mp4,kgw_v2_lb,0,1.19,normal,kgw:Legal Balls/v2_lb.mp4
+kgw0038,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/v3_lb.mp4,kgw_v3_lb,0,1.19,normal,kgw:Legal Balls/v3_lb.mp4
+kgw0039,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/v5_lb.mp4,kgw_v5_lb,0,1.64,normal,kgw:Legal Balls/v5_lb.mp4
+kgw0040,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/v6_lb.mp4,kgw_v6_lb,0,2.06,normal,kgw:Legal Balls/v6_lb.mp4
+kgw0041,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Legal Balls/v7_lb.mp4,kgw_v7_lb,0,1.66,normal,kgw:Legal Balls/v7_lb.mp4
+kgw0042,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v1.mp4,kgw_v1,0,1.98,wide,kgw:Wide Balls/v1.mp4
+kgw0043,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v10.mp4,kgw_v10,0,1.18,wide,kgw:Wide Balls/v10.mp4
+kgw0044,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v11.mp4,kgw_v11,0,1.17,wide,kgw:Wide Balls/v11.mp4
+kgw0045,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v12.mp4,kgw_v12,0,1.52,wide,kgw:Wide Balls/v12.mp4
+kgw0046,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v13.mp4,kgw_v13,0,1.25,wide,kgw:Wide Balls/v13.mp4
+kgw0047,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v14.mp4,kgw_v14,0,1.87,wide,kgw:Wide Balls/v14.mp4
+kgw0048,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v15.mp4,kgw_v15,0,2.87,wide,kgw:Wide Balls/v15.mp4
+kgw0049,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v16.mp4,kgw_v16,0,2.74,wide,kgw:Wide Balls/v16.mp4
+kgw0050,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v17.mp4,kgw_v17,0,1.08,wide,kgw:Wide Balls/v17.mp4
+kgw0051,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v2.mp4,kgw_v2,0,1.77,wide,kgw:Wide Balls/v2.mp4
+kgw0052,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v3.mp4,kgw_v3,0,1.43,wide,kgw:Wide Balls/v3.mp4
+kgw0053,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v4.mp4,kgw_v4,0,1.75,wide,kgw:Wide Balls/v4.mp4
+kgw0054,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v7.mp4,kgw_v7,0,1.08,wide,kgw:Wide Balls/v7.mp4
+kgw0055,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/v9.mp4,kgw_v9,0,1.08,wide,kgw:Wide Balls/v9.mp4
+kgw0056,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/w1.mp4,kgw_w1,0,2.10,wide,kgw:Wide Balls/w1.mp4
+kgw0057,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/w2.mp4,kgw_w2,0,1.78,wide,kgw:Wide Balls/w2.mp4
+kgw0058,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/w3.mp4,kgw_w3,0,2.89,wide,kgw:Wide Balls/w3.mp4
+kgw0059,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/w4.mp4,kgw_w4,0,1.38,wide,kgw:Wide Balls/w4.mp4
+kgw0060,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/w5.mp4,kgw_w5,0,1.85,wide,kgw:Wide Balls/w5.mp4
+kgw0061,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/w6.mp4,kgw_w6,0,1.89,wide,kgw:Wide Balls/w6.mp4
+kgw0062,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/wideballs1 .mp4,kgw_wideballs1_,0,1.39,wide,kgw:Wide Balls/wideballs1 .mp4
+kgw0063,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/wideballs10.mp4,kgw_wideballs10,0,1.85,wide,kgw:Wide Balls/wideballs10.mp4
+kgw0064,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/wideballs2.mp4,kgw_wideballs2,0,2.83,wide,kgw:Wide Balls/wideballs2.mp4
+kgw0065,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/wideballs3.mp4,kgw_wideballs3,0,2.10,wide,kgw:Wide Balls/wideballs3.mp4
+kgw0066,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/wideballs4.mp4,kgw_wideballs4,0,2.66,wide,kgw:Wide Balls/wideballs4.mp4
+kgw0067,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/wideballs5.mp4,kgw_wideballs5,0,2.28,wide,kgw:Wide Balls/wideballs5.mp4
+kgw0068,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/wideballs6.mp4,kgw_wideballs6,0,2.83,wide,kgw:Wide Balls/wideballs6.mp4
+kgw0069,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/wideballs7.mp4,kgw_wideballs7,0,2.28,wide,kgw:Wide Balls/wideballs7.mp4
+kgw0070,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/wideballs8 .mp4,kgw_wideballs8_,0,2.85,wide,kgw:Wide Balls/wideballs8 .mp4
+kgw0071,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/train/Wide Balls/wideballs9.mp4,kgw_wideballs9,0,2.60,wide,kgw:Wide Balls/wideballs9.mp4
+kwt0001,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/legalballs31 .mp4,kwt_legalballs31_,0,1.27,normal,kwt:Legal Balls/legalballs31 .mp4 force:test
+kwt0002,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/legalballs32 .mp4,kwt_legalballs32_,0,2.21,normal,kwt:Legal Balls/legalballs32 .mp4 force:test
+kwt0003,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/legalballs33.mp4,kwt_legalballs33,0,2.19,normal,kwt:Legal Balls/legalballs33.mp4 force:test
+kwt0004,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/legalballs34.mp4,kwt_legalballs34,0,1.55,normal,kwt:Legal Balls/legalballs34.mp4 force:test
+kwt0005,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/legalballs35.mp4,kwt_legalballs35,0,1.76,normal,kwt:Legal Balls/legalballs35.mp4 force:test
+kwt0006,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/legalballs36.mp4,kwt_legalballs36,0,1.57,normal,kwt:Legal Balls/legalballs36.mp4 force:test
+kwt0007,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/legalballs37.mp4,kwt_legalballs37,0,2.77,normal,kwt:Legal Balls/legalballs37.mp4 force:test
+kwt0008,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/legalballs38.mp4,kwt_legalballs38,0,2.25,normal,kwt:Legal Balls/legalballs38.mp4 force:test
+kwt0009,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/legalballs39 .mp4,kwt_legalballs39_,0,1.57,normal,kwt:Legal Balls/legalballs39 .mp4 force:test
+kwt0010,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/v10_lb.mp4,kwt_v10_lb,0,1.10,normal,kwt:Legal Balls/v10_lb.mp4 force:test
+kwt0011,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/v11_lb.mp4,kwt_v11_lb,0,1.38,normal,kwt:Legal Balls/v11_lb.mp4 force:test
+kwt0012,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/v12_lb.mp4,kwt_v12_lb,0,2.55,normal,kwt:Legal Balls/v12_lb.mp4 force:test
+kwt0013,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/v13_lb.mp4,kwt_v13_lb,0,1.57,normal,kwt:Legal Balls/v13_lb.mp4 force:test
+kwt0014,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/v8_lb.mp4,kwt_v8_lb,0,1.38,normal,kwt:Legal Balls/v8_lb.mp4 force:test
+kwt0015,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Legal Balls/v9_lb.mp4,kwt_v9_lb,0,2.06,normal,kwt:Legal Balls/v9_lb.mp4 force:test
+kwt0016,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Wide Balls/w11.mp4,kwt_w11,0,1.83,wide,kwt:Wide Balls/w11.mp4 force:test
+kwt0017,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Wide Balls/w12.mp4,kwt_w12,0,2.90,wide,kwt:Wide Balls/w12.mp4 force:test
+kwt0018,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Wide Balls/w13.mp4,kwt_w13,0,3.28,wide,kwt:Wide Balls/w13.mp4 force:test
+kwt0019,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Wide Balls/w15.mp4,kwt_w15,0,2.96,wide,kwt:Wide Balls/w15.mp4 force:test
+kwt0020,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Wide Balls/w16.mp4,kwt_w16,0,3.58,wide,kwt:Wide Balls/w16.mp4 force:test
+kwt0021,/media/shivam/HDD/cricket/kaggle_cache/datasets/shujaanazhar/cricket-videos-of-legal-wide-lbw-and-no-balls/versions/3/Dataset/test/Wide Balls/w7.mp4,kwt_w7,0,1.59,wide,kwt:Wide Balls/w7.mp4 force:test
+m0001,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_3VEHWldIm2A_11665.mp4,yt_surrey_yorkshire,5.5,18,legbye,reviewed:mined from youtube.com/watch?v=3VEHWldIm2A near 11665s
+m0002,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_3VEHWldIm2A_15010.mp4,yt_surrey_yorkshire,4,13,legbye,reviewed:mined from youtube.com/watch?v=3VEHWldIm2A near 15010s
+m0003,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_3VEHWldIm2A_6222.mp4,yt_surrey_yorkshire,4.5,15.5,legbye,reviewed:mined from youtube.com/watch?v=3VEHWldIm2A near 6222s
+m0004,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_4xxIjrkjM0s_13044.mp4,yt_surrey_yorkshire,4.5,18,legbye,reviewed:mined from youtube.com/watch?v=4xxIjrkjM0s near 13044s
+m0005,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_4xxIjrkjM0s_27404.mp4,yt_surrey_yorkshire,3,14.5,legbye,reviewed:mined from youtube.com/watch?v=4xxIjrkjM0s near 27404s
+m0006,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_6RSvSBKodOk_463.mp4,yt_cwt20_2016_indaus,1.5,13,legbye,reviewed:mined from youtube.com/watch?v=6RSvSBKodOk near 463s
+m0007,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_LIQgp1HBfaU_5456.mp4,yt_LIQgp1HBfaU,0,16,legbye,reviewed:mined from youtube.com/watch?v=LIQgp1HBfaU near 5456s
+m0008,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_LIQgp1HBfaU_8256.mp4,yt_LIQgp1HBfaU,9.5,19.5,legbye,reviewed:mined from youtube.com/watch?v=LIQgp1HBfaU near 8256s
+m0009,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_MzTyxyKwCiQ_1951.mp4,yt_MzTyxyKwCiQ,4,18,legbye,reviewed:mined from youtube.com/watch?v=MzTyxyKwCiQ near 1951s force:test
+m0010,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_MzTyxyKwCiQ_9716.mp4,yt_MzTyxyKwCiQ,6.5,17.5,legbye,reviewed:mined from youtube.com/watch?v=MzTyxyKwCiQ near 9716s force:test
+m0011,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_NwljJ_zWlrY_1293.mp4,yt_cwt20_2016_indaus,1.5,13,legbye,reviewed:mined from youtube.com/watch?v=NwljJ_zWlrY near 1293s
+m0012,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_S1K3sGss2eA_12943.mp4,yt_S1K3sGss2eA,1.5,10.5,legbye,reviewed:mined from youtube.com/watch?v=S1K3sGss2eA near 12943s
+m0013,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_sc8rH3nWlzI_13181.mp4,yt_sc8rH3nWlzI,3.5,17,legbye,reviewed:mined from youtube.com/watch?v=sc8rH3nWlzI near 13181s
+m0014,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_sc8rH3nWlzI_21126.mp4,yt_sc8rH3nWlzI,4.5,18,legbye,reviewed:mined from youtube.com/watch?v=sc8rH3nWlzI near 21126s
+m0015,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_sc8rH3nWlzI_23016.mp4,yt_sc8rH3nWlzI,6.5,19.5,legbye,reviewed:mined from youtube.com/watch?v=sc8rH3nWlzI near 23016s
+m0016,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_sc8rH3nWlzI_283.mp4,yt_sc8rH3nWlzI,0,11,legbye,reviewed:mined from youtube.com/watch?v=sc8rH3nWlzI near 283s
+m0017,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_sc8rH3nWlzI_6845.mp4,yt_sc8rH3nWlzI,3.5,13,legbye,reviewed:mined from youtube.com/watch?v=sc8rH3nWlzI near 6845s
+m0018,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined3/legbye_sc8rH3nWlzI_18412.mp4,yt_sc8rH3nWlzI,9.5,21,legbye,reviewed:mined from youtube.com/watch?v=sc8rH3nWlzI near 18412s
+m0019,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_vW7VaWKY1Ko_22629.mp4,yt_vW7VaWKY1Ko,4,15.5,legbye,reviewed:mined from youtube.com/watch?v=vW7VaWKY1Ko near 22629s
+m0020,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_vW7VaWKY1Ko_2409.mp4,yt_vW7VaWKY1Ko,1,16,legbye,reviewed:mined from youtube.com/watch?v=vW7VaWKY1Ko near 2409s
+m0021,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_vW7VaWKY1Ko_4773.mp4,yt_vW7VaWKY1Ko,9,19.5,legbye,reviewed:mined from youtube.com/watch?v=vW7VaWKY1Ko near 4773s
+m0022,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined3/legbye_vW7VaWKY1Ko_9117.mp4,yt_vW7VaWKY1Ko,2.5,16,legbye,reviewed:mined from youtube.com/watch?v=vW7VaWKY1Ko near 9117s
+m0023,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_yCzSz1RqSQQ_5111.mp4,yt_yCzSz1RqSQQ,5,15,legbye,reviewed:mined from youtube.com/watch?v=yCzSz1RqSQQ near 5111s force:test
+m0024,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_yCzSz1RqSQQ_6456.mp4,yt_yCzSz1RqSQQ,1,12,legbye,reviewed:mined from youtube.com/watch?v=yCzSz1RqSQQ near 6456s force:test
+m0025,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_ymxQybsFXxg_13442.mp4,yt_ymxQybsFXxg,0,11,legbye,reviewed:mined from youtube.com/watch?v=ymxQybsFXxg near 13442s
+m0026,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_ymxQybsFXxg_13970.mp4,yt_ymxQybsFXxg,1,15,legbye,reviewed:mined from youtube.com/watch?v=ymxQybsFXxg near 13970s
+m0027,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_ymxQybsFXxg_17043.mp4,yt_ymxQybsFXxg,4.5,19.5,legbye,reviewed:mined from youtube.com/watch?v=ymxQybsFXxg near 17043s
+m0028,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_ymxQybsFXxg_9234.mp4,yt_ymxQybsFXxg,2,14,legbye,reviewed:mined from youtube.com/watch?v=ymxQybsFXxg near 9234s
+m0029,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined/4xxIjrkjM0s_11243.mp4,yt_surrey_yorkshire,1.5,12.8,legbye,reviewed:mined from youtube.com/watch?v=4xxIjrkjM0s near 11243s
+m0030,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined/s6wdtjwiZ3Q_15018.mp4,yt_s6wdtjwiZ3Q,0,6.5,legbye,reviewed:mined from youtube.com/watch?v=s6wdtjwiZ3Q near 15018s
+m0031,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined/s6wdtjwiZ3Q_16392.mp4,yt_s6wdtjwiZ3Q,1.5,12.8,legbye,reviewed:mined from youtube.com/watch?v=s6wdtjwiZ3Q near 16392s
+m0032,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_LIQgp1HBfaU_10253.mp4,yt_LIQgp1HBfaU,4,13,wide,reviewed:mined from youtube.com/watch?v=LIQgp1HBfaU near 10253s
+m0033,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_LIQgp1HBfaU_13042.mp4,yt_LIQgp1HBfaU,10,19.5,wide,reviewed:mined from youtube.com/watch?v=LIQgp1HBfaU near 13042s
+m0034,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_LIQgp1HBfaU_13251.mp4,yt_LIQgp1HBfaU,9,16.5,wide,reviewed:mined from youtube.com/watch?v=LIQgp1HBfaU near 13251s
+m0035,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_LIQgp1HBfaU_22362.mp4,yt_LIQgp1HBfaU,9,18,wide,reviewed:mined from youtube.com/watch?v=LIQgp1HBfaU near 22362s
+m0036,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_LIQgp1HBfaU_9980.mp4,yt_LIQgp1HBfaU,7,18,wide,reviewed:mined from youtube.com/watch?v=LIQgp1HBfaU near 9980s
+m0037,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_MzTyxyKwCiQ_10493.mp4,yt_MzTyxyKwCiQ,8,18,wide,reviewed:mined from youtube.com/watch?v=MzTyxyKwCiQ near 10493s force:test
+m0038,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_MzTyxyKwCiQ_14176.mp4,yt_MzTyxyKwCiQ,9,18.5,wide,reviewed:mined from youtube.com/watch?v=MzTyxyKwCiQ near 14176s force:test
+m0039,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_MzTyxyKwCiQ_18553.mp4,yt_MzTyxyKwCiQ,9,18.5,wide,reviewed:mined from youtube.com/watch?v=MzTyxyKwCiQ near 18553s force:test
+m0040,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_MzTyxyKwCiQ_2392.mp4,yt_MzTyxyKwCiQ,1,13,wide,reviewed:mined from youtube.com/watch?v=MzTyxyKwCiQ near 2392s force:test
+m0041,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_MzTyxyKwCiQ_385.mp4,yt_MzTyxyKwCiQ,10,19,wide,reviewed:mined from youtube.com/watch?v=MzTyxyKwCiQ near 385s force:test
+m0042,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_NwljJ_zWlrY_3896.mp4,yt_cwt20_2016_indaus,7.5,15.5,wide,reviewed:mined from youtube.com/watch?v=NwljJ_zWlrY near 3896s
+m0043,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_NwljJ_zWlrY_922.mp4,yt_cwt20_2016_indaus,5,18,wide,reviewed:mined from youtube.com/watch?v=NwljJ_zWlrY near 922s
+m0044,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_qKNZDv8Zf_g_21283.mp4,yt_qKNZDv8Zf_g,10,18,wide,reviewed:mined from youtube.com/watch?v=qKNZDv8Zf_g near 21283s
+m0045,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined3/wide_qKNZDv8Zf_g_20725.mp4,yt_qKNZDv8Zf_g,16,22.5,wide,reviewed:mined from youtube.com/watch?v=qKNZDv8Zf_g near 20725s
+m0046,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_sc8rH3nWlzI_12551.mp4,yt_sc8rH3nWlzI,9.5,19,wide,reviewed:mined from youtube.com/watch?v=sc8rH3nWlzI near 12551s
+m0047,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_sc8rH3nWlzI_18384.mp4,yt_sc8rH3nWlzI,7.5,18,wide,reviewed:mined from youtube.com/watch?v=sc8rH3nWlzI near 18384s
+m0048,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_sc8rH3nWlzI_18766.mp4,yt_sc8rH3nWlzI,9.5,19.5,wide,reviewed:mined from youtube.com/watch?v=sc8rH3nWlzI near 18766s
+m0049,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_sZuYiCzhcFE_13966.mp4,yt_sZuYiCzhcFE,0,13,wide,reviewed:mined from youtube.com/watch?v=sZuYiCzhcFE near 13966s force:test
+m0050,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_sZuYiCzhcFE_15762.mp4,yt_sZuYiCzhcFE,10,18,wide,reviewed:mined from youtube.com/watch?v=sZuYiCzhcFE near 15762s force:test
+m0051,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_vW7VaWKY1Ko_1482.mp4,yt_vW7VaWKY1Ko,10,18,wide,reviewed:mined from youtube.com/watch?v=vW7VaWKY1Ko near 1482s
+m0052,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_vW7VaWKY1Ko_19315.mp4,yt_vW7VaWKY1Ko,9,19,wide,reviewed:mined from youtube.com/watch?v=vW7VaWKY1Ko near 19315s
+m0053,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_vW7VaWKY1Ko_23763.mp4,yt_vW7VaWKY1Ko,9,16,wide,reviewed:mined from youtube.com/watch?v=vW7VaWKY1Ko near 23763s
+m0054,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_yCzSz1RqSQQ_3371.mp4,yt_yCzSz1RqSQQ,7.5,18,wide,reviewed:mined from youtube.com/watch?v=yCzSz1RqSQQ near 3371s force:test
+m0055,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_yCzSz1RqSQQ_9175.mp4,yt_yCzSz1RqSQQ,4.5,16,wide,reviewed:mined from youtube.com/watch?v=yCzSz1RqSQQ near 9175s force:test
+m0056,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_ymxQybsFXxg_15766.mp4,yt_ymxQybsFXxg,8,17,wide,reviewed:mined from youtube.com/watch?v=ymxQybsFXxg near 15766s
+m0057,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_ymxQybsFXxg_19087.mp4,yt_ymxQybsFXxg,8,19.5,wide,reviewed:mined from youtube.com/watch?v=ymxQybsFXxg near 19087s
+m0058,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_ymxQybsFXxg_5188.mp4,yt_ymxQybsFXxg,9.5,19,wide,reviewed:mined from youtube.com/watch?v=ymxQybsFXxg near 5188s
+m0059,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_yZoO2dScQqA_19739.mp4,yt_yZoO2dScQqA,9.8,18,wide,reviewed:mined from youtube.com/watch?v=yZoO2dScQqA near 19739s
+m0060,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_yZoO2dScQqA_20483.mp4,yt_yZoO2dScQqA,9.8,18,wide,reviewed:mined from youtube.com/watch?v=yZoO2dScQqA near 20483s
+m0061,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_yZoO2dScQqA_2391.mp4,yt_yZoO2dScQqA,9.8,18,wide,reviewed:mined from youtube.com/watch?v=yZoO2dScQqA near 2391s
+m0062,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_yZoO2dScQqA_240.mp4,yt_yZoO2dScQqA,9.8,18,wide,reviewed:mined from youtube.com/watch?v=yZoO2dScQqA near 240s
+m0063,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_yZoO2dScQqA_307.mp4,yt_yZoO2dScQqA,9.8,18,wide,reviewed:mined from youtube.com/watch?v=yZoO2dScQqA near 307s
+m0064,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_MzTyxyKwCiQ_8576.mp4,yt_MzTyxyKwCiQ,6,18,normal,reviewed:mined from youtube.com/watch?v=MzTyxyKwCiQ near 8576s force:test
+m0065,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_vW7VaWKY1Ko_4090.mp4,yt_vW7VaWKY1Ko,3,14,normal,reviewed:mined from youtube.com/watch?v=vW7VaWKY1Ko near 4090s
+m0066,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_S1K3sGss2eA_18338.mp4,yt_S1K3sGss2eA,7,19,normal,reviewed:mined from youtube.com/watch?v=S1K3sGss2eA near 18338s
+m0067,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_ymxQybsFXxg_19627.mp4,yt_ymxQybsFXxg,7.5,16,normal,reviewed:mined from youtube.com/watch?v=ymxQybsFXxg near 19627s
+m0068,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_4xxIjrkjM0s_28405.mp4,yt_surrey_yorkshire,9,17.5,normal,reviewed:mined from youtube.com/watch?v=4xxIjrkjM0s near 28405s
+m0069,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_sc8rH3nWlzI_13147.mp4,yt_sc8rH3nWlzI,3.5,10,normal,reviewed:mined from youtube.com/watch?v=sc8rH3nWlzI near 13147s
+m0070,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/legbye_3VEHWldIm2A_10239.mp4,yt_surrey_yorkshire,4.5,15,normal,reviewed:mined from youtube.com/watch?v=3VEHWldIm2A near 10239s
+m0071,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined_normal/normal_4xxIjrkjM0s_18230.mp4,yt_surrey_yorkshire,4,18,normal,reviewed:mined from youtube.com/watch?v=4xxIjrkjM0s near 18230s
+m0072,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined_normal/normal_4xxIjrkjM0s_20329.mp4,yt_surrey_yorkshire,2,13,normal,reviewed:mined from youtube.com/watch?v=4xxIjrkjM0s near 20329s
+m0073,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined3/wide_vW7VaWKY1Ko_23763.mp4,yt_vW7VaWKY1Ko,30,41.5,normal,reviewed:mined from youtube.com/watch?v=vW7VaWKY1Ko near 23763s
+m0074,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined3/wide_qKNZDv8Zf_g_20725.mp4,yt_qKNZDv8Zf_g,0,7.5,normal,reviewed:mined from youtube.com/watch?v=qKNZDv8Zf_g near 20725s
+m0075,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined3/wide_qKNZDv8Zf_g_20725.mp4,yt_qKNZDv8Zf_g,35,41.5,normal,reviewed:mined from youtube.com/watch?v=qKNZDv8Zf_g near 20725s
+m0076,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_yZoO2dScQqA_18783.mp4,yt_yZoO2dScQqA,12.5,19.7,normal,reviewed:mined from youtube.com/watch?v=yZoO2dScQqA near 18783s
+m0077,/media/shivam/HDD/cricket/cricket-activity-tagger_v5/cricket-activity-tagger/data/raw/mined2/wide_6RSvSBKodOk_1043.mp4,yt_cwt20_2016_indaus,7,17,four,reviewed:mined from youtube.com/watch?v=6RSvSBKodOk near 1043s
